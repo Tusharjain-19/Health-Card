@@ -41,7 +41,7 @@ Inline row editor: drug combobox (shows generic + strength options) → form aut
 A4 layout: hospital name and address, doctor name, qualifications, registration no., **Doctor ID**, date, patient name/age/sex/Health ID, Rx table, advice, follow-up, signature line, Rx no. + QR to the patient's record (provider-only).
 
 ### S5 Break-glass dialog
-Coral header "Emergency access", explanation (30 min, limited data, patient notified, reviewed by nabz), reason textarea (min 20 characters, counter), **Confirm emergency access**.
+Coral header "Emergency access", explanation (30 min, limited data, patient notified, reviewed by HealthCard), reason textarea (min 20 characters, counter), **Confirm emergency access**.
 
 ### S6 Lab tab
 `LabResultTable` grouped by report, with trend sparkline per test; click → full chart.

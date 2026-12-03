@@ -11,7 +11,7 @@
 
 ### S1 Landing (`/`)
 ```
-[nabz]                       How it works  For orgs  Track  [Log in] [Apply]
+[HealthCard]                       How it works  For orgs  Track  [Log in] [Apply]
 ──────────────────────────────────────────────────────────────────────────
  One card. Every hospital.                         ┌──────────────┐
  Your medical history, with you,                  │  card front   │
@@ -43,7 +43,7 @@ Form (ref no + mobile) → OTP → vertical status timeline. `needs_info` shows 
 
 ### S6 Public scan (`/c/:token`)
 ```
-┌──────────────── nabz · Emergency info ────────────────┐
+┌──────────────── HealthCard · Emergency info ────────────────┐
 │ [photo]  Ananya Rao                                    │
 │          24 yrs · Female                               │
 │          Blood group  [ B+ ]   (coral pill, large)     │

@@ -1,4 +1,4 @@
-# nabz — connection.md (how the panels connect)
+# HealthCard — connection.md (how the panels connect)
 
 > Panels never talk to each other directly. They all read and write the **same record** through the data-service layer (`api.*`). This file defines the shared contract, the consent handshake and every cross-panel flow.
 
@@ -144,7 +144,7 @@ Every write emits a domain event `{ type, patientId?, orgId?, entityId, at }`.
 | `claim.*` | `claims`, `claim(id)` |
 | `notification.created` | `notifications(userId)`, PhoneSimulator |
 
-- **V1:** mock store posts events on `BroadcastChannel('nabz')`; the `useSyncEvents()` hook in the app root invalidates TanStack Query keys. Two tabs stay in sync.
+- **V1:** mock store posts events on `BroadcastChannel('healthcard')`; the `useSyncEvents()` hook in the app root invalidates TanStack Query keys. Two tabs stay in sync.
 - **V2:** TanStack Query refetches on focus + 15 s polling on live screens (queue boards, pending requests). Server-Sent Events are a V3 upgrade.
 
 ---

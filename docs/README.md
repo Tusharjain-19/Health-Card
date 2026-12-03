@@ -1,4 +1,4 @@
-# nabz — Documentation Index
+# HealthCard — Documentation Index
 
 > Read in this order. Every code change must trace back to a requirement ID in a panel's `workflow.md`.
 

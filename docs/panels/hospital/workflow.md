@@ -55,7 +55,7 @@
 
 | Case | Behaviour |
 |---|---|
-| Patient has no nabz card | Front desk shows "Patient not registered", option to give them the apply link (QR on screen) |
+| Patient has no HealthCard card | Front desk shows "Patient not registered", option to give them the apply link (QR on screen) |
 | Card scanned is blocked | "Card not active"; front desk may search by Health ID (patient says it) → identity confirm |
 | Patient phone unavailable for OTP | Registration as identity-only; doctor may use break-glass only if it is an emergency |
 | Wrong patient registered | Front desk cancels the open encounter (reason) before any clinical entry; after clinical entry → amend as `entered_in_error` by doctor |

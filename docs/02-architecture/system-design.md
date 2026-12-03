@@ -1,4 +1,4 @@
-# nabz — system-design.md
+# HealthCard — system-design.md
 
 > **Goal:** start with 10,000 people on a single small server, and have a design that can grow to **150 crore (1.5 billion) people** without a rewrite: only by adding stages that are already planned.
 > Diagrams: `diagrams/stage1-pilot.svg`, `diagrams/national-cells.svg` (PNG previews alongside).
@@ -424,7 +424,7 @@ Burn-rate alerts (fast: 2 % budget in 1 h; slow: 10 % in 3 days).
 | Kafka lag | Queues/timelines stale | Writes still succeed (outbox buffers); lag alert; consumers autoscale |
 | Directory unavailable | Can't route by Health ID | Multi-region strongly consistent store + local read cache (24 h TTL) keeps 99 %+ lookups working |
 | Bad deploy | Errors spike | Canary per cell (1 cell → 10 % → all), automatic rollback on SLO burn |
-| Hospital internet down | Can't reach nabz | V3: offline identity cache on the hospital device (encrypted, card-token → identity only) + queued writes signed by the doctor, synced later; clinical history still requires online consent |
+| Hospital internet down | Can't reach HealthCard | V3: offline identity cache on the hospital device (encrypted, card-token → identity only) + queued writes signed by the doctor, synced later; clinical history still requires online consent |
 
 ### 10.3 Disaster recovery
 
@@ -511,7 +511,7 @@ These cost almost nothing at 10,000 people and save the project at 10 crore:
 | Strong or eventual consistency? | **Strong for consent/cards/dispense; eventual for views** | CAP: under a partition we choose consistency for consent (refuse rather than leak) and availability for read-only emergency info. |
 | Microservice language? | TypeScript throughout; hot paths (token resolve, grant check) may be rewritten in Go at stage 4 if profiling demands | Shared Zod schemas and one language matter more until the scale proves otherwise |
 | Blockchain for audit? | **No: hash-chained append-only log + WORM storage** | Same tamper evidence, a fraction of the cost and complexity, and no public ledger of health activity. |
-| Integrate with ABDM? | Planned interop gateway (FHIR R4, HIE-CM) | nabz can act as a provider/PHR-side system; integration is an adapter, not a redesign. Requires registration and compliance with ABDM's current specifications. |
+| Integrate with ABDM? | Planned interop gateway (FHIR R4, HIE-CM) | HealthCard can act as a provider/PHR-side system; integration is an adapter, not a redesign. Requires registration and compliance with ABDM's current specifications. |
 
 ---
 

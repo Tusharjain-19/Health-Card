@@ -1,4 +1,4 @@
-# nabz — design.md (shared design system)
+# HealthCard — design.md (shared design system)
 
 > One system, eight themes. Panels look different, so staff know at a glance which panel they're in, but they behave the same.
 > Card-specific rules live in `designcard.md`.
@@ -7,11 +7,12 @@
 
 ## 1. Principles
 
-1. **Clinical calm.** Mostly neutral surfaces; colour carries meaning (status, alert, panel identity), not decoration.
+1. **Clinical calm & editorial craft.** Warm alabaster surfaces (`#F7F5F0`), crisp hairline borders (`#DFDBD0`), and deep mineral typography (`#111C1A`)—designed to feel like a flagship human-crafted product, never a generic template. Colour carries meaning (status, alert, panel identity), not decoration.
 2. **Identity first.** Any screen showing patient data shows *who* it is (photo, name, age/sex, Health ID) at the top. Wrong-patient errors are the worst failure in healthcare software.
 3. **Consent is visible.** When a provider is looking at a record, a bar shows the access scope and the time remaining.
 4. **Provenance on every record.** Every clinical item shows the source (hospital/lab), author and date.
-5. **No emojis, no stock photos of real people, no government marks.**
+5. **Fast, frictionless workflows.** 1-click primary actions, keyboard-first navigation for desktop staff (doctors, lab techs, admins), and thumb-friendly bottom actions on mobile (patients, pharmacists).
+6. **No emojis, no stock photos of real people, no government marks.**
 
 ---
 
@@ -21,58 +22,66 @@ Defined as CSS variables in `styles/tokens.css`; Tailwind reads them.
 
 ### 2.1 Neutrals and brand (all panels)
 
+A bespoke, warm editorial palette—explicitly avoiding default Tailwind/AI-template greys and neon primaries.
+
 | Token | Value | Use |
 |---|---|---|
-| `--ink` | `#0B2E33` | Primary text, dark surfaces |
-| `--text-muted` | `#5B6B6E` | Secondary text, labels |
-| `--paper` | `#FBFAF7` | App background |
-| `--surface` | `#FFFFFF` | Cards, tables, panels |
-| `--line` | `#E3E0D8` | Borders, dividers |
-| `--brand` | `#0F766E` | nabz logo, public site |
-| `--coral` | `#E4572E` | **Emergency / blood group / break-glass only** |
+| `--ink` | `#111C1A` | Primary text, dark obsidian-pine surfaces |
+| `--text-muted` | `#52605D` | Secondary text, metadata, labels |
+| `--paper` | `#F7F5F0` | Warm alabaster app background |
+| `--surface` | `#FFFFFF` | Elevated cards, tables, panels |
+| `--surface-subtle` | `#EFECE4` | Warm linen recessed containers, table headers |
+| `--line` | `#DFDBD0` | Hairline warm-stone borders, dividers |
+| `--brand` | `#0C594B` | Deep Sovereign Teal (HealthCard primary brand) |
+| `--brand-gold` | `#A67C37` | Muted Brushed Brass (subtle premium accents) |
+| `--coral` | `#C8432B` | Vermilion — **Emergency / blood group / break-glass only** |
 
 ### 2.2 Status colours
 
 | Token | Value | Meaning |
 |---|---|---|
-| `--success` | `#15803D` | Approved, active, dispensed, normal result |
-| `--warning` | `#B45309` | Pending, expiring soon, borderline result |
-| `--danger` | `#DC2626` | Rejected, blocked, critical result, revoked |
-| `--info` | `#2563EB` | Neutral info, "new" |
+| `--success` | `#166534` | Approved, active, dispensed, normal result |
+| `--warning` | `#9A5B13` | Pending, expiring soon, borderline result |
+| `--danger` | `#B91C1C` | Rejected, blocked, critical result, revoked |
+| `--info` | `#1E4E79` | Neutral info, "new" |
 
 Every status is shown as **colour + text + icon**, never colour alone.
 
 ### 2.3 Panel themes
 
-Each panel sets `--accent`, `--accent-soft` and `--sidebar`:
+Each panel sets `--accent`, `--accent-soft` and `--sidebar` using muted, high-contrast editorial tones:
 
 | Panel | `--accent` | `--accent-soft` | Sidebar | Layout pattern | Primary device |
 |---|---|---|---|---|---|
-| Public | `#0F766E` teal | `#D5ECE8` | none (top nav) | Marketing + wizard | Phone + desktop |
-| Admin | `#334155` slate | `#E2E8F0` | dark slate | Sidebar + dense tables + review drawer | Desktop |
-| Patient | `#0F766E` teal | `#D5ECE8` | none (bottom tab bar) | Mobile app, cards | **Phone** |
-| Hospital | `#1D4ED8` blue | `#DBEAFE` | dark blue | Sidebar + queue board | Desktop |
-| Doctor | `#4338CA` indigo | `#E0E7FF` | collapsed icon rail | Scan-first; patient workspace split view | Desktop / tablet |
-| Lab | `#7E22CE` purple | `#F3E8FF` | dark purple | Worklist + result-entry grid | Desktop |
-| Pharmacy | `#15803D` green | `#DCFCE7` | none (top bar) | Single flow: scan → Rx → dispense | **Tablet / phone** |
-| Insurance | `#B45309` amber | `#FEF3C7` | dark brown-grey `#3F3A35` | Claim list + read-only case view | Desktop |
+| Public | `#0C594B` sovereign teal | `#E3F0ED` | none (top nav) | Editorial landing + wizard | Phone + desktop |
+| Admin | `#262B31` graphite ink | `#E6E8EB` | `#181C20` | Sidebar + dense tables + review drawer | Desktop |
+| Patient | `#0C594B` sovereign teal | `#E3F0ED` | none (bottom tab bar) | Mobile app, cards | **Phone** |
+| Hospital | `#1B4965` prussian navy | `#E1ECF2` | `#123247` | Sidebar + queue board | Desktop |
+| Doctor | `#2B3A67` midnight cobalt | `#E4E8F4` | `#1C2645` (collapsed icon rail) | Scan-first; patient workspace split view | Desktop / tablet |
+| Lab | `#5E3A5C` deep plum | `#EFE6EE` | `#3E253D` | Worklist + result-entry grid | Desktop |
+| Pharmacy | `#1F5E3B` apothecary forest | `#E2F0E8` | none (top bar) | Single flow: scan → Rx → dispense | **Tablet / phone** |
+| Insurance | `#8C5319` burnished ochre | `#F6EBDD` | `#2F2923` | Claim list + read-only case view | Desktop |
 
-The top bar always shows: nabz logo · **panel name chip in accent colour** · current org · user · role/context switcher.
+The top bar always shows: HealthCard logo · **panel name chip in accent colour** · current org · user · role/context switcher.
 
 ### 2.4 Typography
 
-| Style | Size / line-height | Weight | Use |
-|---|---|---|---|
-| Display | 32/40 | 700 | Public hero only |
-| H1 | 24/32 | 700 | Page title |
-| H2 | 20/28 | 600 | Section title |
-| H3 | 16/24 | 600 | Card title |
-| Body | 15/24 (16 on mobile) | 400 | Default |
-| Small | 13/20 | 500 | Meta, provenance, table secondary |
-| Label | 12/16, uppercase, +0.08em | 600 | Field labels |
-| Mono-numbers | Inter `tabular-nums` | 600 | IDs, lab values, dosage |
+Purposefully paired **non-AI clinical typography** designed for high legibility, zero character ambiguity (`0`/`O`, `1`/`l`/`I`), and a refined brand feel:
 
-Font: **Inter**; fallback `Noto Sans` (covers Devanagari/Kannada later).
+- **Display / Headings:** `'Plus Jakarta Sans'`, system fallback — geometric warmth and authority for headings and brand wordmarks.
+- **UI / Clinical Body:** `'IBM Plex Sans'`, `'Noto Sans'` (for regional scripts later) — engineered for dense medical forms, tables, and high-trust readability.
+- **Monospace / IDs & Lab Values:** `'IBM Plex Mono'` (`tabular-nums`) — crisp alignment for Health IDs (`4-5-5`), Doctor IDs (`5-5`), card serials, and lab measurements.
+
+| Style | Font | Size / line-height | Weight | Use |
+|---|---|---|---|---|
+| Display | Plus Jakarta Sans | 32/40 | 700 | Public hero only |
+| H1 | Plus Jakarta Sans | 24/32 | 700 | Page title |
+| H2 | Plus Jakarta Sans | 20/28 | 600 | Section title |
+| H3 | IBM Plex Sans | 16/24 | 600 | Card title |
+| Body | IBM Plex Sans | 15/24 (16 on mobile) | 400 | Default |
+| Small | IBM Plex Sans | 13/20 | 500 | Meta, provenance, table secondary |
+| Label | IBM Plex Sans | 12/16, uppercase, +0.08em | 600 | Field labels |
+| Mono-numbers | IBM Plex Mono `tabular-nums` | 14/20 | 500–600 | IDs, lab values, dosage |
 
 ### 2.5 Spacing, radius, elevation
 
@@ -136,5 +145,5 @@ Button (primary / secondary / ghost / danger; sizes sm, md, lg) · Input · Sele
 
 ## 6. Assets
 
-- Logo: `card/logo-mark.svg` (favicon, app icon). Wordmark = "nabz" in Inter 800, `--ink`, letter-spacing −1.
+- Logo: `assets/card/logo-mark.svg` (favicon, app icon). Wordmark = "HealthCard" in Plus Jakarta Sans 800, `--ink`, letter-spacing `-0.02em`.
 - Illustrations: simple line icons only (lucide). No photos of real people; patient photos in seed data are generated silhouettes or initials avatars.

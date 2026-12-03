@@ -1,6 +1,6 @@
-# nabz — 00-vision.md
+# HealthCard — 00-vision.md
 
-> **nabz** (نبض / नब्ज़, "pulse"). One card. Every hospital.
+> **HealthCard**. One card. Every hospital.
 > Status: **v0.1 — decisions locked on 03/12/2026**. Every later doc must agree with this file; if a doc needs to break a rule here, change this file first.
 
 ---
@@ -37,7 +37,7 @@ Analogy: GitHub for patient data. The patient owns the repository. Providers can
 | # | Panel | Who | Core job |
 |---|---|---|---|
 | 0 | **Public site** | Anyone | Landing page, **Apply** (patient or organisation), application status, public scan page `/c/:token`, "found a card" |
-| 1 | **Platform Admin** | nabz team | Verify applications (patients, hospitals, labs, pharmacies, insurers, doctors), issue Health IDs, Doctor IDs and cards, block cards, audit log |
+| 1 | **Platform Admin** | HealthCard team | Verify applications (patients, hospitals, labs, pharmacies, insurers, doctors), issue Health IDs, Doctor IDs and cards, block cards, audit log |
 | 2 | **Patient** | Card holder | Digital card and QR, full timeline, reports, prescriptions, approve or revoke access, "who viewed my record". **Read-only on clinical records.** |
 | 3 | **Hospital** | Hospital admin and front desk | Add doctors (with documents, which go to Platform Admin for approval), departments, OPD visits, admissions/discharge, upload hospital reports |
 | 4 | **Doctor** | Verified doctor | Scan → OTP → patient summary → consultation and prescription. AI summary (V2, read-only, every line linked to its source record). Emergency mode (break-glass, logged). |
@@ -69,7 +69,7 @@ Analogy: GitHub for patient data. The patient owns the repository. Providers can
 
 **Every record is append-only.** A correction creates a new version linked to the old one, with a reason. Every view and write goes into the audit log, and the patient can see it.
 
-**The QR holds only a token** (`https://nabz.health/c/<token>`), never data. The server decides what to show, so a lost card can be blocked and replaced without changing the Health ID.
+**The QR holds only a token** (`https://healthcard.health/c/<token>`), never data. The server decides what to show, so a lost card can be blocked and replaced without changing the Health ID.
 
 ---
 

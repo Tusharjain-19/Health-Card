@@ -6,7 +6,7 @@
 
 | ID | Requirement | Pri |
 |---|---|---|
-| PUB-01 | Landing page: what nabz is, how the card works, who it's for (patients, hospitals, labs, pharmacies, insurers), disclaimer "Academic project, demo data". | P0 |
+| PUB-01 | Landing page: what HealthCard is, how the card works, who it's for (patients, hospitals, labs, pharmacies, insurers), disclaimer "Academic project, demo data". | P0 |
 | PUB-02 | "How access works" section: public view vs owner vs provider-with-OTP (same 3 rules as the card back). | P1 |
 | PUB-03 | Apply chooser: Patient · Hospital · Laboratory · Pharmacy · Insurer. (Doctors are added by hospitals; this page says so.) | P0 |
 | PUB-04 | Start/resume an application with mobile + OTP (creates a `user` with no role yet). Drafts autosave. | P0 |
@@ -66,7 +66,7 @@ draft ──submit──► submitted ──open──► under_review ──┬
 
 | Case | Behaviour |
 |---|---|
-| Mobile already belongs to an active patient | "You already have a nabz card" → login link; family members can't reuse the same mobile in V1 |
+| Mobile already belongs to an active patient | "You already have a HealthCard card" → login link; family members can't reuse the same mobile in V1 |
 | Same person applies twice (same name + DOB + mobile) | Block a second open application; show the existing ref no |
 | Org already registered with the same registration number | Admin sees a duplicate warning (not blocked at submit) |
 | File too big / wrong type | Inline error, file not accepted |

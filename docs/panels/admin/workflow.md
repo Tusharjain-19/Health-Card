@@ -1,6 +1,6 @@
 # Platform Admin — workflow.md
 
-> Code: **ADM**. Actor: `platform_admin` (nabz team). Manages trust: who gets an ID, who gets a login. **Cannot read clinical records.**
+> Code: **ADM**. Actor: `platform_admin` (HealthCard team). Manages trust: who gets an ID, who gets a login. **Cannot read clinical records.**
 
 ## 1. Requirements
 

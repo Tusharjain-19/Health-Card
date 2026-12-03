@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Users | nabz verification team (1–3 people) |
+| Users | HealthCard verification team (1–3 people) |
 | Device | Desktop 1280 px+, two monitors common |
 | Theme | `--accent: #334155` slate; sidebar dark slate `#1E293B`; dense, calm, high information density |
 | Layout | Left sidebar · top bar · content; review screens use a 2-pane split |

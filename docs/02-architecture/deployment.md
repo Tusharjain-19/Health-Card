@@ -1,4 +1,4 @@
-# nabz — deployment.md (common to all panels)
+# HealthCard — deployment.md (common to all panels)
 
 ---
 
@@ -8,14 +8,14 @@
 |---|---|---|---|
 | **local** | `pnpm dev` → Vite on `localhost:5173` | + `apps/api` on `:4000`, Postgres via Docker or Supabase local | Seed |
 | **preview** | Vercel preview per PR | Same + Render preview (optional) | Seed |
-| **demo (prod)** | `nabz-demo.vercel.app` (or custom domain) | Web on Vercel, API on Render, DB/Storage on Supabase (Mumbai) | Seed only. **Never real patient data.** |
+| **demo (prod)** | `healthcard-demo.vercel.app` (or custom domain) | Web on Vercel, API on Render, DB/Storage on Supabase (Mumbai) | Seed only. **Never real patient data.** |
 
 ## 2. V1 deployment (static)
 
 - Build: `pnpm --filter web build` → `apps/web/dist`.
 - Host: **Vercel** (or Netlify). Free tier is enough.
 - SPA routing rewrite (`vercel.json`): all paths → `/index.html`, so `/doctor/patients/123` and `/c/<token>` deep links work.
-- Env vars: `VITE_DATA_MODE=mock`, `VITE_APP_URL=https://nabz-demo.vercel.app` (used to build QR URLs).
+- Env vars: `VITE_DATA_MODE=mock`, `VITE_APP_URL=https://healthcard-demo.vercel.app` (used to build QR URLs).
 - A "Reset demo data" button in the top-bar menu reloads the seed, so the demo can be restarted between viewers.
 
 ## 3. V2 deployment

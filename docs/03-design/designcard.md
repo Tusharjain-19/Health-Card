@@ -1,4 +1,4 @@
-# nabz — designcard.md
+# HealthCard — designcard.md
 
 > Physical and digital Health card spec. Source files: `card/card-front.svg`, `card/card-back.svg`, `card/logo-mark.svg`. Previews: `card/*.png`.
 > Template version: **v1**. Every issued card records the template version it was printed with.
@@ -9,14 +9,14 @@
 
 | Item | Value |
 |---|---|
-| Name | **nabz** (always lowercase in the wordmark) |
+| Name | **HealthCard** |
 | Meaning | "Pulse" (Urdu/Hindi नब्ज़). Short, Indian, not government-sounding |
 | Tagline | One card. Every hospital. |
 | Mark | Rounded square (radius 12/44) with a pulse line. Teal square with white line on light backgrounds; white square with teal line on teal. |
 | Signature motif | Coral pulse line: a flat line with one heartbeat spike. Used on both card faces and as the UI divider. |
 | Name alternatives (if trademark/domain is taken) | Pulse Card · CareKey · Sehatly |
 
-Before public use, check trademark (ipindia.gov.in) and domain availability. `nabz.health` is a placeholder.
+Before public use, check trademark (ipindia.gov.in) and domain availability. `healthcard.health` is a placeholder.
 
 ## 2. Colour tokens
 
@@ -55,7 +55,7 @@ Contrast: ink on paper ≈ 14:1, white on ink ≈ 14:1, white on coral ≈ 3.6:1
 
 ```
 ┌───────────────────────────────────────────────────────────────┐
-│ [logo] nabz                                     HEALTH CARD    │  y 34–80
+│ [logo] HealthCard                                     HEALTH CARD    │  y 34–80
 │ ───────────────────────── /\/ ──────────────────────────────  │  pulse y≈104
 │ ┌───────┐  NAME                                  ┌─────────┐   │
 │ │ PHOTO │  Ananya Rao                            │   QR    │   │  QR 198×198 @ x618,y122
@@ -95,7 +95,7 @@ Contrast: ink on paper ≈ 14:1, white on ink ≈ 14:1, white on coral ≈ 3.6:1
 
 | Property | Value |
 |---|---|
-| Content | `https://nabz.health/c/<token>`: **URL + opaque token only** |
+| Content | `https://healthcard.health/c/<token>`: **URL + opaque token only** |
 | Token | 128-bit random, base62 (22 chars). Never the Health ID, never personal data. |
 | Error correction | **M** (15%). Survives scratches without making the code too dense. |
 | Size | ≥ 16.6 mm printed (166 units); white quiet zone ≥ 4 modules (white tile around it) |

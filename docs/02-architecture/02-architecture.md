@@ -1,4 +1,4 @@
-# nabz — 02-architecture.md
+# HealthCard — 02-architecture.md
 
 > What we use, why, and how the pieces fit.
 
@@ -48,7 +48,7 @@
 ## 2. Repository structure (monorepo, pnpm workspaces)
 
 ```
-nabz/
+healthcard/
 ├── docs/                         # this folder
 ├── apps/
 │   ├── web/                      # V1: the only app
@@ -113,7 +113,7 @@ Switch: `VITE_DATA_MODE=mock | api`.
 **The mock is not a toy.** It enforces the same permission checks, consent grants and audit logging as the real backend will, so the UI is built against real rules from day one. In V2 those rules move server-side, and the mock remains for tests and offline demos.
 
 ### Cross-tab sync (V1 demo feature)
-Open the Doctor panel in one tab and the Patient panel in another. A write in one tab is broadcast via `BroadcastChannel('nabz')`, and the other tab invalidates its queries and refreshes. This makes the "one record, many panels" idea visible in a demo.
+Open the Doctor panel in one tab and the Patient panel in another. A write in one tab is broadcast via `BroadcastChannel('healthcard')`, and the other tab invalidates its queries and refreshes. This makes the "one record, many panels" idea visible in a demo.
 
 ---
 
@@ -121,7 +121,7 @@ Open the Doctor panel in one tab and the Patient panel in another. A write in on
 
 | Role | Panel | Belongs to |
 |---|---|---|
-| `platform_admin` | Admin | nabz |
+| `platform_admin` | Admin | HealthCard |
 | `patient` | Patient | self |
 | `org_admin` | Hospital / Lab / Pharmacy / Insurance (admin screens) | an organisation |
 | `front_desk` | Hospital | hospital |

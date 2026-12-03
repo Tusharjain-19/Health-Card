@@ -1,18 +1,9 @@
-<p align="center">
-  <img src="docs/assets/card/logo-mark.svg" width="72" alt="nabz logo" />
-</p>
-
-<h1 align="center">nabz</h1>
+<h1 align="center">HealthCard</h1>
 <p align="center"><b>One card. Every hospital.</b><br/>
 A lifelong, patient-owned health record for India, opened with a QR card and the patient's OTP.</p>
 
-<p align="center">
-  <img src="docs/assets/card/card-front.png" width="420" alt="nabz Health card front" />
-  <img src="docs/assets/card/card-back.png" width="420" alt="nabz Health card back" />
-</p>
-
 > **Status:** Documentation complete (Sprint 0). Implementation starts with Sprint 1 (see [Roadmap](#17-roadmap)).
-> **Disclaimer:** nabz is an **academic / portfolio project**. It is **not** a government service, is **not** linked to Aadhaar or ABHA, and uses **fictional demo data only**. Never enter real patient information.
+> **Disclaimer:** HealthCard is an **academic / portfolio project**. It is **not** a government service, is **not** linked to Aadhaar or ABHA, and uses **fictional demo data only**. Never enter real patient information.
 
 ---
 
@@ -58,7 +49,7 @@ Medical history in India is scattered:
 
 ## 2. The idea: GitHub for your health
 
-| GitHub | nabz |
+| GitHub | HealthCard |
 |---|---|
 | A repository belongs to its owner | A **health record belongs to the patient** |
 | Contributors push commits | Hospitals, doctors, labs and pharmacies **add records** |
@@ -70,7 +61,7 @@ The **physical card** is the key: show it at any hospital, lab or pharmacy in th
 
 ## 3. A visit, start to finish
 
-1. **Ananya applies** for a card on the website (photo, ID proof, address) → the nabz team verifies → she gets **Health ID `5821 47390 16286`** and a card.
+1. **Ananya applies** for a card on the website (photo, ID proof, address) → the HealthCard team verifies → she gets **Health ID `5821 47390 16286`** and a card.
 2. She visits **Nandi Care Hospital**. The front desk scans her card, sees only her name and photo, and confirms it's her.
 3. **Dr. Farhan** requests access. Ananya gets an **OTP** (or taps *Approve* in the app) and allows 60 minutes.
 4. Dr. Farhan sees her history from **every** hospital and lab, writes a consultation, a **prescription** and a **lab order**, and signs.
@@ -86,7 +77,7 @@ The **physical card** is the key: show it at any hospital, lab or pharmacy in th
 |---|---|
 | Photo, name, date of birth, sex, **blood group**, QR, **Health ID**, serial, issue date | What happens when it is scanned, emergency contact (masked), "found this card" link, signature, serial, disclaimer |
 
-- **The QR contains only a link with a random token** (`https://nabz.health/c/<token>`), never medical data. The server decides what to show, so a lost card can be switched off instantly.
+- **The QR contains only a link with a random token** (`https://healthcard.health/c/<token>`), never medical data. The server decides what to show, so a lost card can be switched off instantly.
 - Standard **CR80** size (85.6 × 54 mm, like a bank card).
 - A digital copy lives in the patient app (flip, full-screen QR, download).
 - Full spec: [`docs/03-design/designcard.md`](docs/03-design/designcard.md). Editable SVGs: [`docs/assets/card/`](docs/assets/card).
@@ -113,8 +104,8 @@ All IDs are **random and non-sequential**. Weak patterns (`11111…`, `12345…`
 | **Lab** | Identity + lab orders, after OTP | Lab results and reports |
 | **Pharmacy** | **Active prescriptions only**, after OTP | Dispensing |
 | **Insurer** | **Only what the patient shares for a specific claim**, until it expires | Nothing |
-| **nabz admin** | Applications, documents, audit logs. **Not** medical records. | Approvals, blocks |
-| **Emergency** (doctor, patient unconscious) | Summary only, 30 minutes, reason required; patient notified; reviewed by nabz | Vitals + emergency note |
+| **HealthCard admin** | Applications, documents, audit logs. **Not** medical records. | Approvals, blocks |
+| **Emergency** (doctor, patient unconscious) | Summary only, 30 minutes, reason required; patient notified; reviewed by HealthCard | Vitals + emergency note |
 
 ## 7. The 8 panels
 
@@ -123,7 +114,7 @@ Each panel has its own colour and layout so staff always know where they are. Al
 | Panel | Colour | For | Key features |
 |---|---|---|---|
 | **Public site** | Teal | Everyone | Landing page, **Apply** (patient or organisation), track application, public scan page, login |
-| **Admin** | Slate | nabz verification team | Review applications with documents side by side, approve → issue IDs and cards, **verify doctors**, card print queue, block/replace cards, directory, **audit explorer**, emergency-access review |
+| **Admin** | Slate | HealthCard verification team | Review applications with documents side by side, approve → issue IDs and cards, **verify doctors**, card print queue, block/replace cards, directory, **audit explorer**, emergency-access review |
 | **Patient** | Teal | Card holders (phone-first app) | Digital card + QR, timeline of all records, prescriptions, lab reports with trends, **approve/reject access**, end access, **who viewed my record**, lost card, insurance sharing, offline card (PWA) |
 | **Hospital** | Blue | Admin, front desk, nurses | **Add doctors** (sent to admin for verification), OPD registration with token numbers, OPD queue board, admissions, wards, discharge summaries, upload reports |
 | **Doctor** | Indigo | Verified doctors | Today's queue, scan + consent, **patient workspace** (summary · timeline · labs · documents), consultation note, **prescription builder** (`1-0-1` dosing, allergy and duplicate warnings), lab orders, print Rx, emergency access, AI summary (later) |
@@ -173,7 +164,7 @@ Grant expires or the patient taps "End access" ──► data disappears from th
 | **Lab** | Public site | Registration, pathologist's council registration, PAN (NABL optional) |
 | **Pharmacy** | Public site | **Retail drug licence (Form 20 & 21)**, pharmacist's State Pharmacy Council registration, GSTIN, PAN |
 | **Insurer / TPA** | Public site | **IRDAI** registration / TPA licence, CIN/PAN, signatory |
-| **Doctor** | **Added by their hospital** → nabz admin verifies against the medical council register → **Doctor ID issued** | NMC / State Medical Council registration certificate, MBBS degree, photo ID, photo |
+| **Doctor** | **Added by their hospital** → HealthCard admin verifies against the medical council register → **Doctor ID issued** | NMC / State Medical Council registration certificate, MBBS degree, photo ID, photo |
 
 A doctor who is already verified at one hospital and joins another is simply **affiliated**: same Doctor ID, no re-verification. A doctor can also hold their own Health card as a patient.
 
@@ -209,7 +200,7 @@ A **modular monolith** (Node + Express + TypeScript) with clear modules (identit
 
 ## 11. Built to scale: 10,000 → 150 crore people
 
-nabz starts small on purpose and grows in **four planned stages**. The API contract never changes; only what's behind it does.
+HealthCard starts small on purpose and grows in **four planned stages**. The API contract never changes; only what's behind it does.
 
 | Stage | People | Peak load | Shape |
 |---|---|---|---|
@@ -275,7 +266,7 @@ applications ── documents      audit_logs (insert-only)      notifications
 ## 14. Repository structure
 
 ```
-nabz/
+healthcard/
 ├── README.md                 ← you are here
 ├── docs/                     ← all design documentation (start with docs/README.md)
 │   ├── 01-overview/          ← vision & delivery plan
@@ -297,7 +288,7 @@ nabz/
 **Requirements:** Node.js LTS, pnpm.
 
 ```bash
-git clone <repo-url> nabz && cd nabz
+git clone <repo-url> healthcard && cd healthcard
 pnpm install
 pnpm dev                 # web app at http://localhost:5173 (mock mode)
 pnpm test                # unit + component tests
@@ -402,7 +393,7 @@ Details: [`docs/02-architecture/security.md`](docs/02-architecture/security.md).
 ## 23. FAQ
 
 **Why not just use ABHA?**
-ABHA (the government's Ayushman Bharat Health Account) is the national digital health ID. nabz is an independent project focused on the **physical card + day-to-day workflow** at hospitals, labs and pharmacies. An interoperability adapter (FHIR / ABDM) is planned as future research, not a dependency.
+ABHA (the government's Ayushman Bharat Health Account) is the national digital health ID. HealthCard is an independent project focused on the **physical card + day-to-day workflow** at hospitals, labs and pharmacies. An interoperability adapter (FHIR / ABDM) is planned as future research, not a dependency.
 
 **Why does the doctor need my OTP? Isn't that slow?**
 It takes under 30 seconds, and it's the only thing stopping anyone with a photo of your card from reading your history. During an admission, one OTP covers the whole stay.
@@ -411,7 +402,7 @@ It takes under 30 seconds, and it's the only thing stopping anyone with a photo 
 The OTP comes by SMS to any phone. You read it out to the doctor.
 
 **What if I'm unconscious?**
-A verified doctor can use **emergency access** with a written reason: summary only, 30 minutes, you're notified, and the nabz team reviews it.
+A verified doctor can use **emergency access** with a written reason: summary only, 30 minutes, you're notified, and the HealthCard team reviews it.
 
 **Can I delete a prescription I don't like?**
 No. Medical records are append-only. You can see everything, control who sees it, and ask the doctor to amend it. The amendment is a new version with a reason.

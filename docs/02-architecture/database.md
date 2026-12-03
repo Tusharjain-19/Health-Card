@@ -1,4 +1,4 @@
-# nabz — database.md (common to all panels)
+# HealthCard — database.md (common to all panels)
 
 > The single data model. V1 mock data, V2 PostgreSQL (Prisma) and the TypeScript types in `packages/shared/src/types` must all match this file.
 
@@ -345,7 +345,7 @@ File: `packages/shared/src/seed/index.ts`, typed with the entity types. **All fi
 
 | Entity | Count | Notes |
 |---|---|---|
-| Platform admin | 1 | `admin@nabz.health` |
+| Platform admin | 1 | `admin@healthcard.health` |
 | Hospitals | 3 | Nandi Care Hospital (Bengaluru), Neelgiri Multispeciality (Mysuru), Sahyadri Children's Clinic (Hubballi). Plus 1 `pending` application. |
 | Labs | 2 | Pulse Diagnostics, Banyan Labs. Plus 1 pending. |
 | Pharmacies | 2 | Gulmohar Pharmacy, Tulsi Medicals |

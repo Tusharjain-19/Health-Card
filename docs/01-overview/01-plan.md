@@ -1,4 +1,4 @@
-# nabz — 01-plan.md
+# HealthCard — 01-plan.md
 
 > How we build: methodology, phases, sprints, quality gates.
 
@@ -66,7 +66,9 @@ SDLC phases map like this:
 - [ ] Audit event written for every read of patient data and every write
 - [ ] Forms validated with the shared Zod schema
 - [ ] Loading, empty and error states exist
-- [ ] Works at 360 px wide (patient, pharmacy) or 1280 px (others)
+- [ ] Works at 360 px wide (patient, pharmacy) or 1280 px (others) with zero horizontal overflow
+- [ ] Fast & responsive: route transitions < 100 ms, optimistic UI feedback on mutations, skeleton loaders (no blocking spinners)
+- [ ] Human-crafted brand UI: adheres strictly to `docs/03-design/design.md` (`Plus Jakarta Sans` + `IBM Plex Sans` + `IBM Plex Mono`, warm editorial palette)
 - [ ] Unit/component test for the logic; e2e if it is on the golden path
 - [ ] No real person, hospital or government branding in data or UI
 
