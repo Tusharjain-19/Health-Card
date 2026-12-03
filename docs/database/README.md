@@ -1,1 +1,0 @@
-# HealthCard — DATABASE Documentation

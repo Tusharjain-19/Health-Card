@@ -1,1 +1,0 @@
-# HealthCard — SECURITY Documentation
