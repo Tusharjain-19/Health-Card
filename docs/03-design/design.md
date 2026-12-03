@@ -88,6 +88,15 @@ Purposefully paired **non-AI clinical typography** designed for high legibility,
 - Spacing scale (px): 4, 8, 12, 16, 24, 32, 48, 64.
 - Radius: 8 (inputs, buttons), 12 (cards), 16 (dialogs, digital card), 999 (pills).
 - Elevation: `shadow-sm` for cards; `shadow-lg` only for dialogs and drawers. No heavy shadows on tables.
+- **Glassmorphism (floating & sticky surfaces):**
+  - `--glass-bg`: `rgba(255, 255, 255, 0.78)` with `backdrop-filter: blur(14px) saturate(140%)` and `1px solid rgba(223, 219, 208, 0.75)` hairline border.
+  - `--glass-dark`: `rgba(17, 28, 26, 0.82)` with `backdrop-filter: blur(16px)` for dark floating overlays/toolbars.
+  - Used on top navigation, sticky `PatientHeader`, `ConsentBar`, drawers, modals, and `PhoneSimulator`. Dense clinical tables and form inputs stay solid `--surface` (`#FFFFFF`) for maximum readability.
+- **Motion & 60/120fps responsiveness:**
+  - Animate **only** GPU-composited properties (`transform`, `opacity`). Never animate `width`, `height`, `top`, `left`, or `box-shadow` in hot paths.
+  - Standard curve: `180ms cubic-bezier(0.22, 1, 0.36, 1)` for drawers, tabs, and hover/press states; `120ms ease-out` for button tactile feedback (`active:scale-[0.98]`).
+  - Respect `prefers-reduced-motion: reduce`.
+- **Interactive integrity:** Every button, link, tab, and row action in the UI must be **clickable and functional**—zero dead/unwired buttons. Disabled states must show an explicit reason.
 - Grid: desktop 12 columns, 24 px gutter, content max 1280 px; mobile 4 columns, 16 px margins.
 
 ---

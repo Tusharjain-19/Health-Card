@@ -12,7 +12,9 @@ Why this model and not pure Waterfall: Waterfall needs every requirement frozen 
 
 1. **Design up front, at the level of contracts.** Data model, API contract, access rules and screen list are fixed in docs *before* code. These are expensive to change later.
 2. **Build in vertical increments.** One panel per sprint, end-to-end (screens → data layer → mock data → tests). Each sprint ends with something demo-able.
-3. **Docs are living.** A change in code that contradicts a doc is a bug in one of them. Fix the doc in the same commit.
+3. **Closed-loop execution for every task/sprint:**
+   `Plan` → `Code` → `Test` → `Verify & Acknowledge` (confirm whether every requirement and UI/UX check passes) → if any gap or failure, `Re-plan → Re-code → Re-test` → only then **Push to Production**.
+4. **Docs are living.** A change in code that contradicts a doc is a bug in one of them. Fix the doc in the same commit.
 
 SDLC phases map like this:
 
@@ -67,8 +69,10 @@ SDLC phases map like this:
 - [ ] Forms validated with the shared Zod schema
 - [ ] Loading, empty and error states exist
 - [ ] Works at 360 px wide (patient, pharmacy) or 1280 px (others) with zero horizontal overflow
-- [ ] Fast & responsive: route transitions < 100 ms, optimistic UI feedback on mutations, skeleton loaders (no blocking spinners)
-- [ ] Human-crafted brand UI: adheres strictly to `docs/03-design/design.md` (`Plus Jakarta Sans` + `IBM Plex Sans` + `IBM Plex Mono`, warm editorial palette)
+- [ ] Fast & responsive: 60/120fps GPU-composited transitions (`transform`/`opacity`), route transitions < 100 ms, optimistic UI feedback on mutations, skeleton loaders (no blocking spinners)
+- [ ] Every button & interactive control is clickable and wired end-to-end (zero dead buttons)
+- [ ] Human-crafted brand UI: adheres strictly to `docs/03-design/design.md` (`Plus Jakarta Sans` + `IBM Plex Sans` + `IBM Plex Mono`, warm editorial palette, glassmorphism on floating/sticky surfaces)
+- [ ] Verified & acknowledged: all unit/component/e2e tests pass after final edit before pushing to production
 - [ ] Unit/component test for the logic; e2e if it is on the golden path
 - [ ] No real person, hospital or government branding in data or UI
 
