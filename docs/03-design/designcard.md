@@ -1,4 +1,4 @@
-# HealthCard — designcard.md
+# HealthCard - designcard.md
 
 > Physical and digital Health card spec. Source files: `card/card-front.svg`, `card/card-back.svg`, `card/logo-mark.svg`. Previews: `card/*.png`.
 > Template version: **v1**. Every issued card records the template version it was printed with.
@@ -77,7 +77,7 @@ Contrast: ink on paper ≈ 14:1, white on ink ≈ 14:1, white on coral ≈ 3.6:1
 | Name | As on the ID document. Max ~22 characters at 30 units; above that, drop to 24 units; above 30 characters, use initials for middle names. Never truncate the surname. |
 | Date of birth | `DD/MM/YYYY`. If only the year is known: `~/~/1968`. |
 | Sex | `M` / `F` / `O` |
-| Blood group | One of `A+ A− B+ B− AB+ AB− O+ O−`, or `—` if unknown (don't print a guess). Coral pill. |
+| Blood group | One of `A+ A− B+ B− AB+ AB− O+ O−`, or ` - ` if unknown (don't print a guess). Coral pill. |
 | QR | See §7 |
 | Health ID | 14 digits, grouped `4-5-5` |
 | Serial / issued | Card serial + issue date. Changes on replacement; the Health ID never does. |

@@ -1,4 +1,4 @@
-# Pharmacy — frontend.md
+# Pharmacy - frontend.md
 
 ## Routes (under `/pharmacy`, guard: role ∈ `pharmacist|org_admin`, org type `pharmacy`)
 

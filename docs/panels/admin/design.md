@@ -1,4 +1,4 @@
-# Platform Admin — design.md
+# Platform Admin - design.md
 
 | | |
 |---|---|

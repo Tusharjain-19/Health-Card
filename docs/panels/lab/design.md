@@ -1,4 +1,4 @@
-# Laboratory — design.md
+# Laboratory - design.md
 
 | | |
 |---|---|
@@ -24,8 +24,8 @@ Tabs: **To collect** · **Results pending** · **Awaiting sign-off** · **Publis
 ├ Test: Complete Blood Count ──────────────────────────────────────────────┤
 │ Parameter        Value     Unit     Ref range        Flag               │
 │ Haemoglobin      [10.9 ]   g/dL     12.0 – 15.5 (F)   L  Low             │
-│ WBC              [ 7.8 ]   10³/µL   4.0 – 11.0        —                  │
-│ Platelets        [ 250 ]   10³/µL   150 – 410         —                  │
+│ WBC              [ 7.8 ]   10³/µL   4.0 – 11.0 - │
+│ Platelets        [ 250 ]   10³/µL   150 – 410 - │
 ├ Test: CRP ────────────────────────────────────────────────────────────────┤
 │ CRP              [ 18  ]   mg/L     < 5               H  High            │
 ├───────────────────────────────────────────────────────────────────────────┤

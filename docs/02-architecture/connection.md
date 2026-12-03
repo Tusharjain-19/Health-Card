@@ -1,4 +1,4 @@
-# HealthCard — connection.md (how the panels connect)
+# HealthCard - connection.md (how the panels connect)
 
 > Panels never talk to each other directly. They all read and write the **same record** through the data-service layer (`api.*`). This file defines the shared contract, the consent handshake and every cross-panel flow.
 
@@ -74,7 +74,7 @@ sequenceDiagram
   S-->>P: identity only (name, photo, age/sex, Health ID) + audit card.scanned_provider
   P->>P: Staff confirms "this is the person in front of me"
   P->>S: access.requestOtp({patientId, purpose, scopes})
-  S->>Ph: SMS "OTP 482913 for Nandi Care — Dr. Farhan, consultation, 60 min" (+ in-app approval card)
+  S->>Ph: SMS "OTP 482913 for Nandi Care - Dr. Farhan, consultation, 60 min" (+ in-app approval card)
   alt OTP path
     Ph-->>P: patient tells OTP
     P->>S: access.verifyOtp(requestId, otp)
@@ -90,7 +90,7 @@ sequenceDiagram
 Rules:
 - OTP: 6 digits, valid 5 min, max 3 attempts, max 3 OTP sends per patient per 15 min per org.
 - The patient can **edit scopes or duration** before approving in the app (not via OTP).
-- **Grant expiry:** ConsentBar warns at 5 min; at 0 the provider UI clears patient data and shows "Access ended — request again". An unsaved form is kept as a draft for 10 min tied to the same user, but can't be submitted without a new grant.
+- **Grant expiry:** ConsentBar warns at 5 min; at 0 the provider UI clears patient data and shows "Access ended - request again". An unsaved form is kept as a draft for 10 min tied to the same user, but can't be submitted without a new grant.
 - **Revoke:** patient taps "End access" → grant `revoked_at` set → the next provider call returns `GRANT_EXPIRED`.
 - **Identity scope without OTP:** a verified provider who scans gets the identity scope automatically, so they can confirm the right person before asking for OTP.
 
@@ -153,14 +153,14 @@ Every write emits a domain event `{ type, patientId?, orgId?, entityId, at }`.
 
 | Event | Patient | Provider | Admin |
 |---|---|---|---|
-| Application submitted / needs info / approved / rejected | SMS + in-app | — | queue badge |
-| OTP access request | SMS (OTP) + in-app approve card | — | — |
-| Someone viewed my record | in-app (daily digest option) | — | — |
-| Break-glass used | SMS + in-app, immediate | — | review queue |
-| New prescription / lab report | in-app | Doctor: in-app (lab report for their order) | — |
-| Card blocked / replacement dispatched | SMS + in-app | — | print queue |
-| Claim share requested | SMS + in-app | — | — |
-| Doctor approved / rejected | — | Hospital org admin: in-app | — |
+| Application submitted / needs info / approved / rejected | SMS + in-app | - | queue badge |
+| OTP access request | SMS (OTP) + in-app approve card | - | - |
+| Someone viewed my record | in-app (daily digest option) | - | - |
+| Break-glass used | SMS + in-app, immediate | - | review queue |
+| New prescription / lab report | in-app | Doctor: in-app (lab report for their order) | - |
+| Card blocked / replacement dispatched | SMS + in-app | - | print queue |
+| Claim share requested | SMS + in-app | - | - |
+| Doctor approved / rejected | - | Hospital org admin: in-app | - |
 
 V1: SMS = PhoneSimulator entry. Email is out of scope until V2.
 

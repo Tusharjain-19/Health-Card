@@ -1,4 +1,4 @@
-# HealthCard — 02-architecture.md
+# HealthCard - 02-architecture.md
 
 > What we use, why, and how the pieces fit.
 

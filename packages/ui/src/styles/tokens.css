@@ -1,0 +1,80 @@
+:root {
+  /* Core Neutrals & Brand (Warm Editorial Alabaster + Deep Obsidian Pine) */
+  --ink: #111C1A;
+  --text-muted: #52605D;
+  --paper: #F7F5F0;
+  --surface: #FFFFFF;
+  --surface-subtle: #EFECE4;
+  --line: #DFDBD0;
+  --brand: #0C594B;
+  --brand-gold: #A67C37;
+  --coral: #C8432B;
+
+  /* Status Colours */
+  --success: #166534;
+  --warning: #9A5B13;
+  --danger: #B91C1C;
+  --info: #1E4E79;
+
+  /* Default Panel Theme (Public / Patient) */
+  --accent: #0C594B;
+  --accent-soft: #E3F0ED;
+  --sidebar: #111C1A;
+
+  /* Glassmorphism Surfaces */
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(223, 219, 208, 0.8);
+  --glass-dark: rgba(17, 28, 26, 0.84);
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'IBM Plex Sans', 'Noto Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Per-panel editorial themes */
+[data-panel='public'],
+[data-panel='patient'] {
+  --accent: #0C594B;
+  --accent-soft: #E3F0ED;
+  --sidebar: #111C1A;
+}
+
+[data-panel='admin'] {
+  --accent: #262B31;
+  --accent-soft: #E6E8EB;
+  --sidebar: #181C20;
+}
+
+[data-panel='hospital'] {
+  --accent: #1B4965;
+  --accent-soft: #E1ECF2;
+  --sidebar: #123247;
+}
+
+[data-panel='doctor'] {
+  --accent: #2B3A67;
+  --accent-soft: #E4E8F4;
+  --sidebar: #1C2645;
+}
+
+[data-panel='lab'] {
+  --accent: #5E3A5C;
+  --accent-soft: #EFE6EE;
+  --sidebar: #3E253D;
+}
+
+[data-panel='pharmacy'] {
+  --accent: #1F5E3B;
+  --accent-soft: #E2F0E8;
+  --sidebar: #143D26;
+}
+
+[data-panel='insurance'] {
+  --accent: #8C5319;
+  --accent-soft: #F6EBDD;
+  --sidebar: #2F2923;
+}

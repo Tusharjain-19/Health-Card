@@ -1,4 +1,4 @@
-# Pharmacy — workflow.md
+# Pharmacy - workflow.md
 
 > Code: **PHR**. Actors: `pharmacist`, `org_admin` of a pharmacy. Sees **only active prescriptions** (+ identity and allergies). Never sees diagnoses, notes, lab reports or documents.
 

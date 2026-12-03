@@ -23,19 +23,19 @@ Dynamic personalization overlays are positioned using percentage coordinates rel
 | Element | Left | Top | Width | Height | Format / Notes |
 |---|---|---|---|---|---|
 | **Citizen Photo** | 3.9% | 35.1% | 17.0% | 38.5% | `img` or fallback silhouette |
-| **Full Name** | 37.0% | 35.5% | — | — | Bold uppercase |
-| **Date of Birth** | 30.5% | 42.5% | — | — | DD-MM-YYYY |
-| **Gender** | 39.0% | 49.0% | — | — | MALE / FEMALE / OTHER |
+| **Full Name** | 37.0% | 35.5% | - | - | Bold uppercase |
+| **Date of Birth** | 30.5% | 42.5% | - | - | DD-MM-YYYY |
+| **Gender** | 39.0% | 49.0% | - | - | MALE / FEMALE / OTHER |
 | **Blood Group** | 28.5% | 59.2% | 12.0% | 5.5% | Blood group badge (e.g. O+ POS) |
-| **Health ID (10 digits)** | 37.5% | 71.8% | — | — | Directly under label: `XXXXX XXXXX` |
+| **Health ID (10 digits)** | 37.5% | 71.8% | - | - | Directly under label: `XXXXX XXXXX` |
 | **Front QR Code** | 76.6% | 35.0% | 16.4% | 28.7% | 2D QR Code within green corner brackets |
 
 ### Back Face (`cards/2.png`)
 | Element | Left | Top | Width | Height | Format / Notes |
 |---|---|---|---|---|---|
 | **Permanent Address** | 23.5% | 32.5% | 50.0% | auto | Multiline street, city, state, pin |
-| **Emergency Contact** | 32.0% | 62.2% | — | — | Mobile phone number with +91 |
-| **Organ Donor Pledge** | 24.5% | 69.8% | — | — | YES / NO pledge status |
+| **Emergency Contact** | 32.0% | 62.2% | - | - | Mobile phone number with +91 |
+| **Organ Donor Pledge** | 24.5% | 69.8% | - | - | YES / NO pledge status |
 | **Hospital Triage QR** | 76.6% | 35.0% | 16.4% | 25.0% | Encrypted medical emergency triage payload |
 
 ---

@@ -1,4 +1,4 @@
-# HealthCard — security.md
+# HealthCard - security.md
 
 > Academic project with real security design. V1 *simulates* (mock enforces the rules in the browser); V2 *enforces* on the server. Never claim V1 is secure; claim it is **designed** securely.
 

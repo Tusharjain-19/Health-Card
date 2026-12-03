@@ -1,4 +1,4 @@
-# Public site — frontend.md
+# Public site - frontend.md
 
 ## Routes
 
@@ -6,8 +6,9 @@
 |---|---|---|---|
 | `/` | `LandingPage` | none | PUB-01, 02 |
 | `/apply` | `ApplyChooserPage` | none | PUB-03 |
-| `/apply/patient` | `PatientApplyWizard` | applicant OTP session | PUB-04, 05, 07, 08 |
-| `/apply/org/:type` (`hospital|lab|pharmacy|insurer`) | `OrgApplyWizard` | applicant OTP session | PUB-04, 06, 07, 08 |
+| `/apply/patient` | `ApplyWizardPage` | applicant OTP session | PUB-04, 05, 07, 08 |
+| `/apply/doctor` | `ApplyWizardPage` | applicant OTP session | PUB-03, 04, 07, 08 |
+| `/apply/org/:type` (`hospital|lab|pharmacy|insurer`) | `ApplyWizardPage` | applicant OTP session | PUB-04, 06, 07, 08 |
 | `/apply/submitted/:refNo` | `SubmittedPage` | none | PUB-08 |
 | `/track` | `TrackPage` | none (OTP inside) | PUB-09, 10 |
 | `/c/:token` | `PublicScanPage` | none | PUB-11, 12 |

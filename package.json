@@ -1,0 +1,16 @@
+{
+  "name": "healthcard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HealthCard - One card. Every hospital. Patient-owned health record platform.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@healthcard/public",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
+}

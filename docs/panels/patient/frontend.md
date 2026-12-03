@@ -1,4 +1,4 @@
-# Patient — frontend.md
+# Patient - frontend.md
 
 ## Routes (under `/patient`, guard: role `patient`, context = self)
 

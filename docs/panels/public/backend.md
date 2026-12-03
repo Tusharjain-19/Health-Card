@@ -1,4 +1,4 @@
-# Public site — backend.md
+# Public site - backend.md
 
 > Contract implemented by `services/mock` in V1 and `apps/api/src/routes` in V2. Base path `/api/v1`.
 
@@ -10,14 +10,14 @@
 | POST | `/auth/otp/verify` | none | `{requestId, code}` | `{session}` (applicant or patient) | PUB-04, 09, 13 |
 | POST | `/auth/login` | none | `{identifier, password}` | `{session, contexts[]}` | PUB-13 |
 | POST | `/auth/context` | user | `{role, orgId?}` | `{session}` | PUB-13 |
-| GET | `/applications/draft?type=` | applicant | — | `Application | null` | PUB-04 |
+| GET | `/applications/draft?type=` | applicant | - | `Application | null` | PUB-04 |
 | POST | `/applications` | applicant | `{type}` | `Application(draft)` | PUB-05, 06 |
 | PATCH | `/applications/:id` | applicant (owner) | `{payload}` partial | `Application` | PUB-05, 06, 10 |
 | POST | `/applications/:id/documents` | applicant (owner) | multipart `{kind, file}` | `Document` | PUB-07 |
-| DELETE | `/applications/:id/documents/:docId` | applicant (owner), only while draft/needs_info | — | 204 | PUB-07 |
-| POST | `/applications/:id/submit` | applicant (owner) | — | `{refNo, status}` | PUB-08, 10 |
-| GET | `/applications/track/:refNo` | applicant (OTP for that mobile) | — | `{refNo, type, status, history[], reviewNotes, flaggedFields[]}` | PUB-09 |
-| GET | `/public/cards/:token` | none, rate-limited | — | `PublicProfile` or `CARD_INACTIVE` | PUB-11, 12 |
+| DELETE | `/applications/:id/documents/:docId` | applicant (owner), only while draft/needs_info | - | 204 | PUB-07 |
+| POST | `/applications/:id/submit` | applicant (owner) | - | `{refNo, status}` | PUB-08, 10 |
+| GET | `/applications/track/:refNo` | applicant (OTP for that mobile) | - | `{refNo, type, status, history[], reviewNotes, flaggedFields[]}` | PUB-09 |
+| GET | `/public/cards/:token` | none, rate-limited | - | `PublicProfile` or `CARD_INACTIVE` | PUB-11, 12 |
 | POST | `/public/found-card` | none, rate-limited | `{token?, note, contact?}` | 204 | PUB-12 |
 
 `PublicProfile = { photoUrl, name, age, sex, bloodGroup, allergies?: string[], emergencyContact?: {name, relation, mobile} }`

@@ -1,4 +1,4 @@
-# Pharmacy — backend.md
+# Pharmacy - backend.md
 
 > Roles `pharmacist`, `org_admin` of an org with `type=pharmacy`. Base `/api/v1/pharmacy`.
 
@@ -6,16 +6,16 @@
 
 | Method | Path | Roles | Request | Response | Req |
 |---|---|---|---|---|---|
-| GET | `/dashboard` | all | — | `{dispensedToday, partialOpen}` | PHR-02 |
+| GET | `/dashboard` | all | - | `{dispensedToday, partialOpen}` | PHR-02 |
 | POST | `/scan` | all | `{token}` / `{healthId}` | `PatientIdentity` (incl. allergies) | PHR-03 |
 | POST | `/access/request` | all | `{patientId}` (purpose `dispensing`) | `{requestId, expiresAt}` | PHR-03 |
 | POST | `/access/verify` | all | `{requestId, otp}` | `AccessGrant` | PHR-03 |
-| GET | `/patients/:id/prescriptions` | all (grant `prescriptions_active`) | — | `PharmacyRx[]` (status `active|partially_dispensed`, not expired) | PHR-04, 07 |
+| GET | `/patients/:id/prescriptions` | all (grant `prescriptions_active`) | - | `PharmacyRx[]` (status `active|partially_dispensed`, not expired) | PHR-04, 07 |
 | POST | `/dispensations` | pharmacist | `{prescriptionId, items:[{itemId, qty, substitutedWith?, notAvailable?}]}` | `{dispensation, prescriptionStatus}` | PHR-05 |
-| GET | `/rx/:rxNo` | all | — | `{patientIdentity}` (no items without a grant) | PHR-06 |
+| GET | `/rx/:rxNo` | all | - | `{patientIdentity}` (no items without a grant) | PHR-06 |
 | POST | `/rx/:id/flag` | pharmacist | `{note}` | 204 (notifies prescribing doctor) | PHR-07 |
 | GET | `/dispensations` | all | `?from&to&page` | `Page<Dispensation>` (this pharmacy) | PHR-08 |
-| GET | `/dispensations/:id/slip` | all | — | slip data (author access) | PHR-08 |
+| GET | `/dispensations/:id/slip` | all | - | slip data (author access) | PHR-08 |
 | GET/POST | `/staff` | admin | `{name, mobile, role:'pharmacist', pharmacyCouncilRegNo}` | `Staff` | PHR-09 |
 
 ### `PharmacyRx` (deliberately narrow)

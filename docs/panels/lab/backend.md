@@ -1,4 +1,4 @@
-# Laboratory — backend.md
+# Laboratory - backend.md
 
 > Roles `lab_tech`, `pathologist`, `org_admin` of an org with `type=lab`. Base `/api/v1/lab`.
 
@@ -6,22 +6,22 @@
 
 | Method | Path | Roles | Request | Response | Req |
 |---|---|---|---|---|---|
-| GET | `/dashboard` | all | — | `{checkedInToday, pendingResults, awaitingSignoff, publishedToday}` | LAB-02 |
+| GET | `/dashboard` | all | - | `{checkedInToday, pendingResults, awaitingSignoff, publishedToday}` | LAB-02 |
 | POST | `/scan` | tech, admin | `{token}` / `{healthId}` | `PatientIdentity` | LAB-03 |
 | POST | `/access/request` | tech, admin | `{patientId}` (purpose `lab_test`) | `{requestId, expiresAt}` | LAB-03 |
 | POST | `/access/verify` | tech, admin | `{requestId, otp}` | `AccessGrant` | LAB-03 |
-| GET | `/patients/:id/open-orders` | tech, admin (grant `lab`) | — | `LabOrder[]` (status `ordered`) | LAB-04 |
+| GET | `/patients/:id/open-orders` | tech, admin (grant `lab`) | - | `LabOrder[]` (status `ordered`) | LAB-04 |
 | POST | `/patients/:id/walk-in` | tech, admin (grant `lab`) | `{tests[], referringDoctor?}` | `LabOrder(source=walk_in)` | LAB-04 |
 | POST | `/samples` | tech | `{orderId, sampleType, collectedAt}` | `Sample {sampleId, label}` + order `sample_collected` | LAB-05 |
 | GET | `/worklist` | all | `?tab=collect|results|signoff|published&page` | `Page<WorkItem>` | LAB-05, 06 |
-| GET | `/samples/:sampleId/draft` | tech | — | `LabReportDraft` (with catalogue ranges resolved) | LAB-06 |
+| GET | `/samples/:sampleId/draft` | tech | - | `LabReportDraft` (with catalogue ranges resolved) | LAB-06 |
 | PUT | `/samples/:sampleId/draft` | tech | `{results[], remarks?, documentId?}` | `LabReportDraft` | LAB-06 |
-| POST | `/samples/:sampleId/submit` | tech | — | `LabReport(awaiting_signoff)` | LAB-06 |
-| GET | `/signoff` | pathologist | — | `LabReport[]` | LAB-07 |
+| POST | `/samples/:sampleId/submit` | tech | - | `LabReport(awaiting_signoff)` | LAB-06 |
+| GET | `/signoff` | pathologist | - | `LabReport[]` | LAB-07 |
 | POST | `/reports/:id/sign` | pathologist | `{confirm: true}` | `LabReport(final)` + order `reported` | LAB-07 |
 | POST | `/reports/:id/amend` | pathologist | `{results[], reason}` | new `LabReport(final)`; old `amended` | LAB-08 |
 | GET | `/reports` | all | `?from&to&status&test&page` | `Page<LabReport>` (this lab only) | LAB-10 |
-| GET | `/reports/:id` | all | — | `LabReport + results + document` (author access) | LAB-10, 12 |
+| GET | `/reports/:id` | all | - | `LabReport + results + document` (author access) | LAB-10, 12 |
 | GET/PUT | `/catalogue` | admin | `Test[]` | `Test[]` | LAB-09 |
 | GET/POST | `/staff` | admin | `{name, mobile, role, councilRegNo?}` | `Staff` | LAB-11 |
 

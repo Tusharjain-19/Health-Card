@@ -1,4 +1,4 @@
-# Doctor — backend.md
+# Doctor - backend.md
 
 > Role `doctor`, `doctors.status=active`, affiliation `active` for the session's `orgId`. Base `/api/v1/doctor`.
 
@@ -6,26 +6,26 @@
 
 | Method | Path | Request | Response | Req |
 |---|---|---|---|---|
-| GET | `/me` | — | `{doctor, affiliations[]}` | DOC-01, 15 |
-| GET | `/dashboard` | — | `{waiting, seenToday, newLabResults[], followUpsToday[], activeGrants[]}` | DOC-02 |
+| GET | `/me` | - | `{doctor, affiliations[]}` | DOC-01, 15 |
+| GET | `/dashboard` | - | `{waiting, seenToday, newLabResults[], followUpsToday[], activeGrants[]}` | DOC-02 |
 | GET | `/queue` | `?date` | `QueueItem[]` (this doctor, this org) | DOC-03 |
-| POST | `/queue/call-next` | — | `{encounter, hasGrant}` | DOC-03 |
+| POST | `/queue/call-next` | - | `{encounter, hasGrant}` | DOC-03 |
 | POST | `/scan` | `{token}` or `{healthId}` | `PatientIdentity` | DOC-04 |
 | POST | `/access/request` | `{patientId, purpose:'consultation', scopes?, durationMinutes?}` | `{requestId, expiresAt}` | DOC-04 |
 | POST | `/access/verify` | `{requestId, otp}` | `AccessGrant` | DOC-04 |
 | POST | `/access/extend` | `{grantId}` | `{requestId}` (new request) | DOC-05 |
 | POST | `/access/break-glass` | `{patientId, reason}` (≥ 20 chars) | `AccessGrant(kind=break_glass)` | DOC-13 |
-| GET | `/patients/:id/summary` | — | `PatientSummary` (allergies, conditions, activeMeds, lastVitals, recentEncounters, abnormalLabs) | DOC-05 |
+| GET | `/patients/:id/summary` | - | `PatientSummary` (allergies, conditions, activeMeds, lastVitals, recentEncounters, abnormalLabs) | DOC-05 |
 | GET | `/patients/:id/timeline` | `?types&cursor` | `TimelineItem[]` | DOC-05 |
-| GET | `/patients/:id/lab-reports` | — | `LabReport[]` with results | DOC-05 |
-| GET | `/patients/:id/documents` | — | `Document[]` (signed URLs) | DOC-05 |
+| GET | `/patients/:id/lab-reports` | - | `LabReport[]` with results | DOC-05 |
+| GET | `/patients/:id/documents` | - | `Document[]` (signed URLs) | DOC-05 |
 | POST | `/patients/:id/consultations` | `ConsultationPayload` (see below) | `{encounter, note, diagnoses[], prescription?, labOrder?, vitals?}` | DOC-06…10 |
 | POST | `/records/:type/:id/amend` | `{patch, reason}` | new version | DOC-11 |
 | POST | `/records/:type/:id/entered-in-error` | `{reason}` | updated status | DOC-11 |
 | POST | `/patients/:id/admit-request` | `{reason, wardType?}` | `AdmissionRequest` → hospital | DOC-12 |
 | POST | `/admissions/:id/discharge` | `DischargePayload` | `Admission(discharged)` | DOC-12 |
-| GET | `/patients/:id/ai-summary` | — | `{sections[{text, sourceRefs[]}], generatedAt, model}` | DOC-14 (V3) |
-| GET | `/recent-patients` | — | `PatientIdentity[]` (active grants only) | DOC-15 |
+| GET | `/patients/:id/ai-summary` | - | `{sections[{text, sourceRefs[]}], generatedAt, model}` | DOC-14 (V3) |
+| GET | `/recent-patients` | - | `PatientIdentity[]` (active grants only) | DOC-15 |
 
 ### `ConsultationPayload`
 ```ts

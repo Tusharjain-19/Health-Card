@@ -1,4 +1,4 @@
-# Platform Admin — workflow.md
+# Platform Admin - workflow.md
 
 > Code: **ADM**. Actor: `platform_admin` (HealthCard team). Manages trust: who gets an ID, who gets a login. **Cannot read clinical records.**
 
@@ -12,7 +12,7 @@
 | ADM-04 | Decisions: **Request info** (flag fields/documents + note) · **Reject** (reason from list + note). Both notify the applicant. | P0 |
 | ADM-05 | **Approve patient**: duplicate check (same mobile; fuzzy name + same DOB) → create `patients` with new Health ID → create/link `users` → issue `health_cards(active, print_status=queued)` → notify. | P0 |
 | ADM-06 | **Approve organisation**: create `organizations(active)` with Org ID → create org admin user from signatory mobile with `org_admin` role → notify with login instructions. | P0 |
-| ADM-07 | **Doctor verification** (hospital-sponsored): check council registration (manual lookup link to the national/state register), degree, ID → approve → assign 10-digit Doctor ID, activate affiliation and `doctor` role; or reject with reason → notify hospital. | P0 |
+| ADM-07 | **Doctor verification** (direct public application or hospital-sponsored): check council registration (manual lookup link to the national/state register), degree, ID → approve → assign 10-digit Doctor ID, activate `doctor` role (and affiliation if hospital-sponsored); or reject with reason → notify applicant / hospital. | P0 |
 | ADM-08 | Card print queue: list `print_status=queued`; preview front/back; download print file (PNG pair / PDF CR80); mark printed → dispatched (courier + AWB) → delivered. | P0 |
 | ADM-09 | Card actions on any patient: block (reason) and issue replacement (new serial + token, same Health ID). | P0 |
 | ADM-10 | Directory: patients (identity fields only), organisations, doctors, users; suspend / reactivate org, doctor, user (reason required). Suspending an org ends all its active grants. | P0 |

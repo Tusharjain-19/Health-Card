@@ -1,4 +1,4 @@
-# Hospital — design.md
+# Hospital - design.md
 
 | | |
 |---|---|

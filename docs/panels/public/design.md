@@ -1,4 +1,4 @@
-# Public site — design.md
+# Public site - design.md
 
 | | |
 |---|---|

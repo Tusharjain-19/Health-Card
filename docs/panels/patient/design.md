@@ -1,4 +1,4 @@
-# Patient — design.md
+# Patient - design.md
 
 | | |
 |---|---|

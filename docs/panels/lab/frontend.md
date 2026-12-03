@@ -1,4 +1,4 @@
-# Laboratory — frontend.md
+# Laboratory - frontend.md
 
 ## Routes (under `/lab`, guard: role ∈ `lab_tech|pathologist|org_admin`, org type `lab`)
 

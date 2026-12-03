@@ -1,4 +1,4 @@
-# Laboratory — workflow.md
+# Laboratory - workflow.md
 
 > Code: **LAB**. Actors: `lab_tech` (sample + result entry), `pathologist` (verifies and signs), `org_admin` (lab settings, staff). Works for **independent labs** and for doctor-ordered tests.
 
@@ -28,7 +28,7 @@
 4. Later (within the 24 h grant or via author access for its own order work): **Enter results** → CBC grid: Hb 10.9 g/dL (ref 12.0–15.5, F) → auto flag **L**; WBC …; CRP 18 mg/L (ref < 5) → **H**.
 5. Attach PDF (machine printout) → **Submit for sign-off**.
 6. Pathologist opens **Awaiting sign-off** → reviews → **Sign & publish**.
-7. Patient timeline + Lab tab show the report; Dr. Farhan gets "New result for Ananya Rao (CBC, CRP) — 2 abnormal".
+7. Patient timeline + Lab tab show the report; Dr. Farhan gets "New result for Ananya Rao (CBC, CRP) - 2 abnormal".
 
 ### W2 Walk-in test
 Same check-in → **New walk-in** → choose tests from the catalogue → optional referring doctor (free text) → continue from step 3.

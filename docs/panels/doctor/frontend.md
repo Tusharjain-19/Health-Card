@@ -1,4 +1,4 @@
-# Doctor — frontend.md
+# Doctor - frontend.md
 
 ## Routes (under `/doctor`, guard: role `doctor`, active affiliation in context)
 

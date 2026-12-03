@@ -1,4 +1,4 @@
-# HealthCard — system-design.md
+# HealthCard - system-design.md
 
 > **Goal:** start with 10,000 people on a single small server, and have a design that can grow to **150 crore (1.5 billion) people** without a rewrite: only by adding stages that are already planned.
 > Diagrams: `diagrams/stage1-pilot.svg`, `diagrams/national-cells.svg` (PNG previews alongside).
@@ -135,7 +135,7 @@ This one decision is what makes 150 crore possible. It's also cheap to adopt on 
 
 Don't build stage 4 on day one. Build stage 1 **with stage-4 rules** (§13), and move to the next stage only when a trigger fires.
 
-| | **Stage 1 — Pilot** | **Stage 2 — City / State** | **Stage 3 — Multi-state** | **Stage 4 — National** |
+| | **Stage 1 - Pilot** | **Stage 2 - City / State** | **Stage 3 - Multi-state** | **Stage 4 - National** |
 |---|---|---|---|---|
 | People | 10k → 1 lakh | 1 lakh → 1 crore | 1 crore → 20 crore | 20 crore → 150 crore+ |
 | Organisations | ~50 | ~5,000 | ~1 lakh | ~15 lakh |
@@ -240,7 +240,7 @@ A **cell** is a complete, independent copy of the patient-facing stack (API serv
 
 | Service | Data | Size | Store |
 |---|---|---|---|
-| Edge: CDN + WAF + API gateway | — | — | Rate limits, bot protection, TLS, routing |
+| Edge: CDN + WAF + API gateway | - | - | Rate limits, bot protection, TLS, routing |
 | **Directory service** | `health_id → {patient_id, cell}`, `token_hash → {patient_id, cell}`, `mobile → [patient_ids]` | ~150–300 GB | Strongly consistent KV (DynamoDB global tables / ScyllaDB / YugabyteDB), cached in Redis |
 | Identity & auth | users, credentials, sessions, roles | ~2 B users | Sharded by `user_id` |
 | Registry | organisations (~15 lakh), doctors (~14 lakh), affiliations, staff | small | Postgres (single cluster + replicas) |
@@ -298,7 +298,7 @@ Doctor @ Nandi Care ──► gateway ──► directory: Ananya → cell 07
 
 **Block must win over cache:** the block transaction updates the DB, then publishes `card.blocked`. Every cards-service instance subscribes and evicts the token. Cache TTL is 60 s as a safety net, and the resolve path re-checks the DB for any token whose cache entry is older than 10 s. Effective worst case ≈ 2 s.
 
-### 7.2 Consent (OTP) — target OTP delivered < 5 s p95
+### 7.2 Consent (OTP) - target OTP delivered < 5 s p95
 
 1. `POST access/request` → consent service writes `access_requests` (patient's shard) + outbox in one transaction → 201 in < 150 ms.
 2. Outbox relay → `notify.otp` topic → notification gateway → push (if the app is active) **and** SMS (DLT template) via primary provider; failover to a second provider if no delivery receipt in 3 s.

@@ -164,7 +164,7 @@ Grant expires or the patient taps "End access" ──► data disappears from th
 | **Lab** | Public site | Registration, pathologist's council registration, PAN (NABL optional) |
 | **Pharmacy** | Public site | **Retail drug licence (Form 20 & 21)**, pharmacist's State Pharmacy Council registration, GSTIN, PAN |
 | **Insurer / TPA** | Public site | **IRDAI** registration / TPA licence, CIN/PAN, signatory |
-| **Doctor** | **Added by their hospital** → HealthCard admin verifies against the medical council register → **Doctor ID issued** | NMC / State Medical Council registration certificate, MBBS degree, photo ID, photo |
+| **Doctor** | **Applies directly on the public site** or added by their hospital → HealthCard admin verifies against the medical council register → **Doctor ID issued** | NMC / State Medical Council registration certificate, MBBS degree, photo ID, photo |
 
 A doctor who is already verified at one hospital and joins another is simply **affiliated**: same Doctor ID, no re-verification. A doctor can also hold their own Health card as a patient.
 

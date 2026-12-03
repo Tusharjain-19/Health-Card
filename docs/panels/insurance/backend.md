@@ -1,4 +1,4 @@
-# Insurance — backend.md
+# Insurance - backend.md
 
 > Roles `claims_officer`, `org_admin` of an org with `type=insurer`. Base `/api/v1/insurance`. **No access grants**: authorisation is the `claim_shares` row.
 
@@ -6,17 +6,17 @@
 
 | Method | Path | Roles | Request | Response | Req |
 |---|---|---|---|---|---|
-| GET | `/dashboard` | all | — | `{byStatus, expiringShares[], staleAwaiting[]}` | INS-02 |
+| GET | `/dashboard` | all | - | `{byStatus, expiringShares[], staleAwaiting[]}` | INS-02 |
 | POST | `/claims/match-patient` | all | `{healthId, name, dob}` | `{matchToken, maskedIdentity}` or `NOT_FOUND` (generic) | INS-03 |
 | POST | `/claims` | all | `{matchToken, policyNo, claimNo, hospitalOrgId?, hospitalName?, admittedOn, dischargedOn?, claimedAmountPaise}` | `Claim(awaiting_patient)` + patient notified | INS-03 |
 | GET | `/claims` | all | `?status&hospital&from&to&q&page` | `Page<ClaimListItem>` | INS-04 |
-| GET | `/claims/:id` | all | — | `Claim + share{sharedAt, expiresAt, revokedAt} + items[] (summaries)` | INS-05 |
-| GET | `/claims/:id/items/:type/:itemId` | all | — | full shared item (read-only) | INS-05 |
+| GET | `/claims/:id` | all | - | `Claim + share{sharedAt, expiresAt, revokedAt} + items[] (summaries)` | INS-05 |
+| GET | `/claims/:id/items/:type/:itemId` | all | - | full shared item (read-only) | INS-05 |
 | PUT | `/claims/:id/checklist` | all | `{items: {key, result: 'ok'|'issue'|'na', note?}[]}` | `Claim` | INS-06 |
 | POST | `/claims/:id/verify` | all | `{outcome: 'verified'|'discrepancy', note}` | `Claim` | INS-06 |
 | POST | `/claims/:id/request-more` | all | `{note}` | `Claim(awaiting_patient)` + notification | INS-07 |
 | POST | `/claims/:id/close` | all | `{note?}` | `Claim(closed)`; share `revoked_at=now` | INS-08 |
-| GET | `/claims/:id/summary` | all | — | summary data / PDF | INS-09 |
+| GET | `/claims/:id/summary` | all | - | summary data / PDF | INS-09 |
 | GET/POST | `/staff` | admin | `{name, mobile, role:'claims_officer'}` | `Staff` | INS-10 |
 
 ## Rules

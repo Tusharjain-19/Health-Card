@@ -1,4 +1,4 @@
-# HealthCard — deployment.md (common to all panels)
+# HealthCard - deployment.md (common to all panels)
 
 ---
 

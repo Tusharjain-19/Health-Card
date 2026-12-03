@@ -1,4 +1,4 @@
-# Hospital — workflow.md
+# Hospital - workflow.md
 
 > Code: **HSP**. Actors: `org_admin` (hospital administrator), `front_desk` (reception/registration), `nurse` (ward). Doctors use the **Doctor** panel, not this one.
 
@@ -9,7 +9,7 @@
 | HSP-01 | Login for hospital staff; menu filtered by role (admin / front desk / nurse); idle lock after 15 min. | P0 |
 | HSP-02 | Dashboard: today's OPD visits by doctor, waiting count, admitted patients, beds occupied/free, doctors pending verification. | P0 |
 | HSP-03 | Doctors list: Active (with Doctor ID), Pending verification, Rejected (with reason); OPD days, department. | P0 |
-| HSP-04 | **Add doctor**: name, mobile, email, council, registration no. + year, qualifications, specialization, department, OPD days + documents (registration certificate, degree, photo ID, photo) → creates `doctor` application → Admin queue. Status visible here. | P0 |
+| HSP-04 | **Add or affiliate doctor**: enter existing 10-digit Doctor ID to request affiliation, or submit full details (name, mobile, email, council, registration no. + year, qualifications, specialization, department, OPD days + documents) → creates `doctor` application → Admin queue. Status visible here. | P0 |
 | HSP-05 | Staff management (org_admin): add front desk / nurse users, deactivate, reset access. | P0 |
 | HSP-06 | **OPD registration** (front desk): scan card or enter Health ID → identity confirm → consent OTP (purpose consultation, requested on behalf of the selected doctor) → create OPD encounter → assign department + doctor → token number. | P0 |
 | HSP-07 | OPD queue board: per doctor, columns Waiting · In consultation · Done; front desk can reorder or reassign. | P0 |

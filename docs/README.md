@@ -1,4 +1,4 @@
-# HealthCard — Documentation Index
+# HealthCard - Documentation Index
 
 > Read in this order. Every code change must trace back to a requirement ID in a panel's `workflow.md`.
 
@@ -36,7 +36,7 @@ docs/
 | 5 | [connection.md](02-architecture/connection.md) | How panels share data: consent/OTP, scopes, cross-panel flows, events |
 | 6 | [security.md](02-architecture/security.md) | Auth, roles, consent rules, audit, threat list |
 | 7 | [deployment.md](02-architecture/deployment.md) | Environments, CI/CD, hosting for V1 and V2 |
-| — | [adr/](02-architecture/adr/README.md) | Architecture Decision Records |
+| - | [adr/](02-architecture/adr/README.md) | Architecture Decision Records |
 
 ## 3. Design & Visual Assets (`03-design/` & `assets/`)
 
@@ -44,7 +44,7 @@ docs/
 |---|---|---|
 | 8 | [design.md](03-design/design.md) | Shared design system: tokens, components, per-panel themes |
 | 9 | [designcard.md](03-design/designcard.md) | Physical and digital Health card spec ([`assets/card/`](assets/card)) |
-| — | [assets/diagrams/](assets/diagrams) | Pilot and national-scale architecture diagrams |
+| - | [assets/diagrams/](assets/diagrams) | Pilot and national-scale architecture diagrams |
 
 ## 4. Panels (`panels/`)
 

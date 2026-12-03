@@ -1,4 +1,4 @@
-# Hospital — frontend.md
+# Hospital - frontend.md
 
 ## Routes (under `/hospital`, guard: role ∈ `org_admin|front_desk|nurse` with org type `hospital`)
 

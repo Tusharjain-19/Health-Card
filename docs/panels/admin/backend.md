@@ -1,4 +1,4 @@
-# Platform Admin — backend.md
+# Platform Admin - backend.md
 
 > All endpoints require role `platform_admin`. Base `/api/v1/admin`.
 
@@ -6,13 +6,13 @@
 
 | Method | Path | Request | Response | Req |
 |---|---|---|---|---|
-| GET | `/dashboard` | — | `{pending: {byType}, doctorsPending, printQueued, breakGlassOpen, totals}` | ADM-01 |
+| GET | `/dashboard` | - | `{pending: {byType}, doctorsPending, printQueued, breakGlassOpen, totals}` | ADM-01 |
 | GET | `/applications` | `?type&status&q&from&to&page&pageSize&sort` | `Page<ApplicationListItem>` | ADM-02 |
-| GET | `/applications/:id` | — | `Application + documents[] + history[]` | ADM-03 |
+| GET | `/applications/:id` | - | `Application + documents[] + history[]` | ADM-03 |
 | POST | `/applications/:id/claim` | `{takeOver?: boolean, reason?}` | `Application(under_review)` | ADM-03 |
 | POST | `/applications/:id/request-info` | `{flaggedFields[], flaggedDocs[], note}` | `Application(needs_info)` | ADM-04 |
 | POST | `/applications/:id/reject` | `{reasonCode, note}` | `Application(rejected)` | ADM-04 |
-| GET | `/applications/:id/duplicates` | — | `{matches: PatientIdentity[]}` | ADM-05 |
+| GET | `/applications/:id/duplicates` | - | `{matches: PatientIdentity[]}` | ADM-05 |
 | POST | `/applications/:id/approve` | `{checklist: string[], duplicateOverride?: {reason}}` | Patient: `{patientId, healthId, card}` · Org: `{orgId, orgCode, adminUserId}` | ADM-05, 06 |
 | GET | `/doctors/pending` | `?page` | `Page<DoctorReviewItem>` | ADM-07 |
 | POST | `/doctors/:id/approve` | `{checklist[], registerChecked: true, note?}` | `{doctorId}` | ADM-07 |
@@ -29,8 +29,8 @@
 | GET | `/audit/export` | same filters | CSV | ADM-11 |
 | GET | `/break-glass` | `?status=open|reviewed` | `Page<BreakGlassEvent>` | ADM-12 |
 | POST | `/break-glass/:grantId/review` | `{outcome: 'justified'|'escalate', note}` | event | ADM-12 |
-| GET | `/anomalies` | — | `Anomaly[]` | ADM-13 |
-| POST | `/dev/reset` | — | 204 (**mock / non-prod only**) | ADM-14 |
+| GET | `/anomalies` | - | `Anomaly[]` | ADM-13 |
+| POST | `/dev/reset` | - | 204 (**mock / non-prod only**) | ADM-14 |
 
 ## Approve logic (transaction in V2)
 

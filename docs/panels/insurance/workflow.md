@@ -1,4 +1,4 @@
-# Insurance — workflow.md
+# Insurance - workflow.md
 
 > Code: **INS**. Actors: `claims_officer`, `org_admin` of an insurer/TPA. Purpose: **verify a claim** ("was this person treated at this hospital, on these dates, for this?"), not browse health histories. Sees only what the patient shares for a specific claim, until the share expires.
 

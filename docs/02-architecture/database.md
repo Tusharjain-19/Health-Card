@@ -1,4 +1,4 @@
-# HealthCard — database.md (common to all panels)
+# HealthCard - database.md (common to all panels)
 
 > The single data model. V1 mock data, V2 PostgreSQL (Prisma) and the TypeScript types in `packages/shared/src/types` must all match this file.
 
@@ -126,8 +126,8 @@ Convenience view over `user_roles` with display data: `id, org_id, user_id, disp
 | id | uuid PK | |
 | ref_no | varchar(16) unique | `APP-2026-000123`, shown to applicant for tracking |
 | type | enum `application_type` | `patient`, `hospital`, `lab`, `pharmacy`, `insurer`, `doctor` |
-| submitted_by_user_id | uuid null | Doctor applications: the hospital staff user |
-| sponsor_org_id | uuid null | Hospital that added the doctor |
+| submitted_by_user_id | uuid null | Applicant user (or hospital staff user if hospital-sponsored doctor) |
+| sponsor_org_id | uuid null | Null for independent doctor applications; Hospital ID if added by a hospital |
 | payload | jsonb | The form data, validated by the type's Zod schema |
 | status | enum `application_status` | `draft`, `submitted`, `under_review`, `needs_info`, `approved`, `rejected` |
 | reviewer_user_id | uuid null | |
@@ -207,8 +207,8 @@ Convenience view over `user_roles` with display data: `id, org_id, user_id, disp
 
 | Scope | Grants read of | Write allowed with it |
 |---|---|---|
-| `identity` | Name, photo, age/sex, blood group, allergies | — |
-| `summary` | Conditions, allergies, active meds, last 5 encounters, vitals | — |
+| `identity` | Name, photo, age/sex, blood group, allergies | - |
+| `summary` | Conditions, allergies, active meds, last 5 encounters, vitals | - |
 | `encounters` | All encounters, notes, diagnoses | `encounter.write` (doctor, hospital) |
 | `prescriptions` | All prescriptions | `prescription.write` (doctor) |
 | `prescriptions_active` | Active prescriptions only | `dispense.write` (pharmacy) |

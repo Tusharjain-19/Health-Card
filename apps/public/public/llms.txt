@@ -1,0 +1,18 @@
+# HealthCard
+
+> One card. Every hospital. A lifelong, patient-owned digital health record opened with a revocable QR card and patient OTP consent.
+
+## Core Facts
+- **Ownership:** Medical records belong to the patient. Providers append verified clinical notes, prescriptions, and lab reports; records are never silently edited or deleted.
+- **QR Security:** Physical and digital cards hold only an opaque 22-character random token URL (`/c/<token>`), never medical data. Lost cards can be blocked instantly without changing the patient's Health ID.
+- **Verhoeff ID Safety:** 14-digit Health IDs (`4-5-5`) and 10-digit Doctor IDs (`5-5`, starting with 1–5) include a Verhoeff check digit to catch single-digit typos and adjacent transpositions.
+- **Consent Model:** Anyone scanning a QR sees only public identity, blood group, and optional emergency contact. Doctors, hospitals, labs, pharmacies, and insurers require time-bound, purpose-limited OTP approval.
+- **Auditability:** Every read and write is recorded in an immutable audit log visible to the patient.
+
+## Public Pages
+- [Home](https://healthcard.health/): Platform overview and digital card preview.
+- [How It Works](https://healthcard.health/how-it-works): End-to-end visit lifecycle, OTP consent, and emergency break-glass protocol.
+- [Organisations](https://healthcard.health/organisations): Dedicated workflows for Hospitals, Labs, Pharmacies, Insurers/TPAs, and Doctors.
+- [Security](https://healthcard.health/security): Zero-PII QR tokens, Verhoeff check digits, append-only records, and DPDP Act 2023 alignment.
+- [FAQ](https://healthcard.health/faq): Direct answers on OTP consent, offline/SMS support, lost cards, and record amendments.
+- [Apply](https://healthcard.health/apply): Online onboarding for Patients, Doctors, Hospitals, Labs, Pharmacies, and Insurers.

@@ -1,4 +1,4 @@
-# HealthCard — design.md (shared design system)
+# HealthCard - design.md (shared design system)
 
 > One system, eight themes. Panels look different, so staff know at a glance which panel they're in, but they behave the same.
 > Card-specific rules live in `designcard.md`.
@@ -7,7 +7,7 @@
 
 ## 1. Principles
 
-1. **Clinical calm & editorial craft.** Warm alabaster surfaces (`#F7F5F0`), crisp hairline borders (`#DFDBD0`), and deep mineral typography (`#111C1A`)—designed to feel like a flagship human-crafted product, never a generic template. Colour carries meaning (status, alert, panel identity), not decoration.
+1. **Clinical calm & editorial craft.** Warm alabaster surfaces (`#F7F5F0`), crisp hairline borders (`#DFDBD0`), and deep mineral typography (`#111C1A`) - designed to feel like a flagship human-crafted product, never a generic template. Colour carries meaning (status, alert, panel identity), not decoration.
 2. **Identity first.** Any screen showing patient data shows *who* it is (photo, name, age/sex, Health ID) at the top. Wrong-patient errors are the worst failure in healthcare software.
 3. **Consent is visible.** When a provider is looking at a record, a bar shows the access scope and the time remaining.
 4. **Provenance on every record.** Every clinical item shows the source (hospital/lab), author and date.
@@ -22,7 +22,7 @@ Defined as CSS variables in `styles/tokens.css`; Tailwind reads them.
 
 ### 2.1 Neutrals and brand (all panels)
 
-A bespoke, warm editorial palette—explicitly avoiding default Tailwind/AI-template greys and neon primaries.
+A bespoke, warm editorial palette - explicitly avoiding default Tailwind/AI-template greys and neon primaries.
 
 | Token | Value | Use |
 |---|---|---|
@@ -34,7 +34,7 @@ A bespoke, warm editorial palette—explicitly avoiding default Tailwind/AI-temp
 | `--line` | `#DFDBD0` | Hairline warm-stone borders, dividers |
 | `--brand` | `#0C594B` | Deep Sovereign Teal (HealthCard primary brand) |
 | `--brand-gold` | `#A67C37` | Muted Brushed Brass (subtle premium accents) |
-| `--coral` | `#C8432B` | Vermilion — **Emergency / blood group / break-glass only** |
+| `--coral` | `#C8432B` | Vermilion - **Emergency / blood group / break-glass only** |
 
 ### 2.2 Status colours
 
@@ -68,9 +68,9 @@ The top bar always shows: HealthCard logo · **panel name chip in accent colour*
 
 Purposefully paired **non-AI clinical typography** designed for high legibility, zero character ambiguity (`0`/`O`, `1`/`l`/`I`), and a refined brand feel:
 
-- **Display / Headings:** `'Plus Jakarta Sans'`, system fallback — geometric warmth and authority for headings and brand wordmarks.
-- **UI / Clinical Body:** `'IBM Plex Sans'`, `'Noto Sans'` (for regional scripts later) — engineered for dense medical forms, tables, and high-trust readability.
-- **Monospace / IDs & Lab Values:** `'IBM Plex Mono'` (`tabular-nums`) — crisp alignment for Health IDs (`4-5-5`), Doctor IDs (`5-5`), card serials, and lab measurements.
+- **Display / Headings:** `'Plus Jakarta Sans'`, system fallback - geometric warmth and authority for headings and brand wordmarks.
+- **UI / Clinical Body:** `'IBM Plex Sans'`, `'Noto Sans'` (for regional scripts later) - engineered for dense medical forms, tables, and high-trust readability.
+- **Monospace / IDs & Lab Values:** `'IBM Plex Mono'` (`tabular-nums`) - crisp alignment for Health IDs (`4-5-5`), Doctor IDs (`5-5`), card serials, and lab measurements.
 
 | Style | Font | Size / line-height | Weight | Use |
 |---|---|---|---|---|
@@ -96,7 +96,7 @@ Purposefully paired **non-AI clinical typography** designed for high legibility,
   - Animate **only** GPU-composited properties (`transform`, `opacity`). Never animate `width`, `height`, `top`, `left`, or `box-shadow` in hot paths.
   - Standard curve: `180ms cubic-bezier(0.22, 1, 0.36, 1)` for drawers, tabs, and hover/press states; `120ms ease-out` for button tactile feedback (`active:scale-[0.98]`).
   - Respect `prefers-reduced-motion: reduce`.
-- **Interactive integrity:** Every button, link, tab, and row action in the UI must be **clickable and functional**—zero dead/unwired buttons. Disabled states must show an explicit reason.
+- **Interactive integrity:** Every button, link, tab, and row action in the UI must be **clickable and functional** - zero dead/unwired buttons. Disabled states must show an explicit reason.
 - Grid: desktop 12 columns, 24 px gutter, content max 1280 px; mobile 4 columns, 16 px margins.
 
 ---

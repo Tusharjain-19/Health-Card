@@ -1,4 +1,4 @@
-# Doctor — design.md
+# Doctor - design.md
 
 | | |
 |---|---|

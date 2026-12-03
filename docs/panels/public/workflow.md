@@ -1,4 +1,4 @@
-# Public site — workflow.md
+# Public site - workflow.md
 
 > Code: **PUB**. Actors: visitor, applicant (person or organisation), anyone scanning a card.
 
@@ -8,7 +8,7 @@
 |---|---|---|
 | PUB-01 | Landing page: what HealthCard is, how the card works, who it's for (patients, hospitals, labs, pharmacies, insurers), disclaimer "Academic project, demo data". | P0 |
 | PUB-02 | "How access works" section: public view vs owner vs provider-with-OTP (same 3 rules as the card back). | P1 |
-| PUB-03 | Apply chooser: Patient · Hospital · Laboratory · Pharmacy · Insurer. (Doctors are added by hospitals; this page says so.) | P0 |
+| PUB-03 | Apply chooser: Patient · Doctor · Hospital · Laboratory · Pharmacy · Insurer. | P0 |
 | PUB-04 | Start/resume an application with mobile + OTP (creates a `user` with no role yet). Drafts autosave. | P0 |
 | PUB-05 | Patient application wizard: personal details → address → emergency contact → photo + ID proof + address proof → public-profile choices → review. | P0 |
 | PUB-06 | Organisation application wizard: org details → registration (type-specific fields) → signatory → documents (type-specific list, `00-vision.md` §6) → review. | P0 |

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="HealthCard brand mark">
+  <defs>
+    <linearGradient id="hc-bg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F6B5A"/>
+      <stop offset="100%" stop-color="#073D33"/>
+    </linearGradient>
+    <linearGradient id="hc-gold" x1="16" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DFB86C"/>
+      <stop offset="100%" stop-color="#A67C37"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="8" width="56" height="48" rx="14" fill="url(#hc-bg)"/>
+  <rect x="4.75" y="8.75" width="54.5" height="46.5" rx="13.25" stroke="url(#hc-gold)" stroke-width="1.5" stroke-opacity="0.6"/>
+  <!-- Precision medical cross + pulse -->
+  <path d="M29 19H35V29H45V35H35V45H29V35H19V29H29V19Z" fill="#F7F5F0" fill-opacity="0.14"/>
+  <path d="M13 33H22L25.5 22.5L30.5 41.5L35.5 27.5L39 33H51" stroke="#F7F5F0" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="18" r="3" fill="url(#hc-gold)"/>
+</svg>

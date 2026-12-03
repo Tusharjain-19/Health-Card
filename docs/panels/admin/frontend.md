@@ -1,4 +1,4 @@
-# Platform Admin — frontend.md
+# Platform Admin - frontend.md
 
 ## Routes (all under `/admin`, guard: role `platform_admin`)
 

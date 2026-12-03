@@ -1,4 +1,4 @@
-# Pharmacy — design.md
+# Pharmacy - design.md
 
 | | |
 |---|---|

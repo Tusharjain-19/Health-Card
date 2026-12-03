@@ -1,4 +1,4 @@
-# Patient — workflow.md
+# Patient - workflow.md
 
 > Code: **PAT**. Actor: `patient` (card holder). Sees everything about themselves; **cannot create, edit or delete clinical records** (prescriptions, reports, notes). Controls who else sees them.
 
@@ -48,7 +48,7 @@ Notification "Suraksha Health Insurance requests records for claim CLM-…, admi
 | Public-scan toggles | Any prescription, note, diagnosis, lab result, admission, document added by a provider |
 | Add self-reported allergies (labelled) | Delete access log entries |
 | Approve/reject/revoke access, share/unshare claims | Hide a record from a provider who has a valid grant for that scope (V2: sensitive-record flag) |
-| Block card, request replacement | — |
+| Block card, request replacement | - |
 
 ## 4. Edge cases
 

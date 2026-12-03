@@ -1,4 +1,4 @@
-# Insurance — design.md
+# Insurance - design.md
 
 | | |
 |---|---|

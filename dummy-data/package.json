@@ -1,0 +1,13 @@
+{
+  "name": "@healthcard/dummy-data",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone dummy/seed data for local testing only - kept separate from the main codebase.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@healthcard/shared": "*"
+  }
+}

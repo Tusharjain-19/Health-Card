@@ -1,4 +1,4 @@
-# Insurance — frontend.md
+# Insurance - frontend.md
 
 ## Routes (under `/insurance`, guard: role ∈ `claims_officer|org_admin`, org type `insurer`)
 

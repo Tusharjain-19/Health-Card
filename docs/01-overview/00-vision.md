@@ -1,7 +1,7 @@
-# HealthCard — 00-vision.md
+# HealthCard - 00-vision.md
 
 > **HealthCard**. One card. Every hospital.
-> Status: **v0.1 — decisions locked on 03/12/2026**. Every later doc must agree with this file; if a doc needs to break a rule here, change this file first.
+> Status: **v0.1 - decisions locked on 03/12/2026**. Every later doc must agree with this file; if a doc needs to break a rule here, change this file first.
 
 ---
 
@@ -106,8 +106,8 @@ Checklist for the dummy upload screens. Before claiming legal accuracy in a repo
 | **Hospital** | Registration under the Clinical Establishments Act or the state Act (Karnataka: **KPME** registration), PAN of the entity, authorised signatory's ID + authorisation letter, address proof | GSTIN, NABH accreditation, HFR ID |
 | **Doctor** (uploaded by hospital) | **NMC / State Medical Council registration certificate + number**, MBBS degree, photo ID, photo | PG degree, HPR ID |
 | **Laboratory** | Clinical establishment / KPME registration, registration of the signing pathologist, PAN | NABL accreditation, GSTIN |
-| **Pharmacy** | **Retail drug licence (Form 20 & 21)**, registered pharmacist's State Pharmacy Council certificate, GSTIN, PAN | — |
-| **Insurer / TPA** | **IRDAI registration certificate** (insurer) or TPA licence, CIN/PAN, authorised signatory's ID + letter | — |
+| **Pharmacy** | **Retail drug licence (Form 20 & 21)**, registered pharmacist's State Pharmacy Council certificate, GSTIN, PAN | - |
+| **Insurer / TPA** | **IRDAI registration certificate** (insurer) or TPA licence, CIN/PAN, authorised signatory's ID + letter | - |
 
 ---
 

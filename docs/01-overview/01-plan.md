@@ -1,4 +1,4 @@
-# HealthCard — 01-plan.md
+# HealthCard - 01-plan.md
 
 > How we build: methodology, phases, sprints, quality gates.
 
@@ -34,9 +34,9 @@ SDLC phases map like this:
 
 | Release | Scope | Exit criteria |
 |---|---|---|
-| **V1 — Clickable product** | All 8 panels in React + TS, mock data layer, simulated OTP, card rendering, cross-tab sync | Every P0 requirement demo-able; e2e "golden path" passes (§5) |
-| **V2 — Real backend** | Node/Express API, PostgreSQL, real auth, file storage, server-side IDs and tokens | Same UI, `VITE_DATA_MODE=api`; all P0 work against the real API |
-| **V3 — Extras** | AI summary, real SMS OTP, PDF card generation, lab trends, ABHA linking research | Per feature |
+| **V1 - Clickable product** | All 8 panels in React + TS, mock data layer, simulated OTP, card rendering, cross-tab sync | Every P0 requirement demo-able; e2e "golden path" passes (§5) |
+| **V2 - Real backend** | Node/Express API, PostgreSQL, real auth, file storage, server-side IDs and tokens | Same UI, `VITE_DATA_MODE=api`; all P0 work against the real API |
+| **V3 - Extras** | AI summary, real SMS OTP, PDF card generation, lab trends, ABHA linking research | Per feature |
 
 ---
 
@@ -44,7 +44,7 @@ SDLC phases map like this:
 
 | Sprint | Goal | Key requirement IDs | Demo at end |
 |---|---|---|---|
-| **S0** | Docs complete and reviewed | — | This folder |
+| **S0** | Docs complete and reviewed | - | This folder |
 | **S1** | Foundation: repo, Tailwind theme, UI kit, router, role switcher, data-service layer, seed data, ID utils + tests, card component | ARCH, DB seed | Login as any role → empty panel shell; card renders from seed |
 | **S2** | Public site + Apply (patient and org) + public scan page | PUB-01…PUB-13 | Submit an application; scan sample QR → public view |
 | **S3** | Platform Admin | ADM-01…ADM-14 | Approve application → Health ID + card issued; approve doctor → Doctor ID |
@@ -53,7 +53,7 @@ SDLC phases map like this:
 | **S6** | Doctor | DOC-01…DOC-15 | Scan → OTP → summary → prescription saved → visible to patient |
 | **S7** | Lab + Pharmacy | LAB-*, PHR-* | Lab uploads result → doctor sees; pharmacy dispenses prescription |
 | **S8** | Insurance + polish + e2e + deploy | INS-*, tests | Full golden path on a public URL |
-| S9–S12 | V2 backend (see `panels/*/backend.md`) | — | Same demo, real DB |
+| S9–S12 | V2 backend (see `panels/*/backend.md`) | - | Same demo, real DB |
 
 **Rule:** if a sprint slips, cut P1 items, never P0 and never tests.
 

@@ -1,4 +1,4 @@
-# Doctor — workflow.md
+# Doctor - workflow.md
 
 > Code: **DOC**. Actor: `doctor` with an **active** Doctor ID (verified by Admin), working in the context of one hospital affiliation at a time.
 
